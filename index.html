@@ -47,7 +47,7 @@ h1 {
     border-left:5px solid #4CAF50;
 }
 
-input[type="text"], input[type="number"], input[type="date"] {
+input[type="text"], input[type="number"], input[type="date"], input[type="tel"] {
     width:100%;
     padding:10px;
     margin-top:8px;
@@ -107,10 +107,15 @@ button:hover {
 <input type="text" id="efternamn" placeholder="Efternamn">
 </div>
 
+<!-- TELEFON -->
+<div class="box">
+<h3>📱 Telefonnummer</h3>
+<input type="tel" id="telefonnummer" placeholder="Ex: 0701234567">
+</div>
+
 <!-- ADRESS -->
 <div class="box">
 <h3>🏡 Adress</h3>
-<!-- 🔥 FIXAT: Rutan är nu helt tom och ren från start -->
 <input type="text" id="adress" placeholder="Ex: Storgatan 12">
 </div>
 
@@ -162,17 +167,19 @@ function rakna(){
 function betala(){
     let fornamnEl = document.getElementById("fornamn");
     let efternamnEl = document.getElementById("efternamn");
+    let telefonEl = document.getElementById("telefonnummer");
     let adressEl = document.getElementById("adress");
     let datumEl = document.getElementById("datum");
     let summaEl = document.getElementById("summa");
 
-    if (!fornamnEl || !efternamnEl || !adressEl || !datumEl || !summaEl) {
+    if (!fornamnEl || !efternamnEl || !telefonEl || !adressEl || !datumEl || !summaEl) {
         alert("Ett eller flera textfält saknas i din HTML-kod!");
         return;
     }
 
     let fornamn = fornamnEl.value.trim();
     let efternamn = efternamnEl.value.trim();
+    let telefonnummer = telefonEl.value.trim();
     let adress = adressEl.value.trim();
     let datum = datumEl.value;
 
@@ -192,7 +199,11 @@ function betala(){
         return;
     }
 
-    // 🔥 FIXAT: Kollar bara att kunden skrivit in sin adress
+    if(telefonnummer === ""){
+        alert("Du måste skriva ditt telefonnummer!");
+        return;
+    }
+
     if(adress === ""){
         alert("Du måste skriva din adress!");
         return;
@@ -226,7 +237,7 @@ function betala(){
     if(tjanstText === "") { tjanstText = "Tradgardstjanst"; }
 
     let nummer = "0723782629";
-    let message = tjanstText + " - " + fornamn + " " + efternamn;
+    let message = tjanstText + " - " + fornamn + " " + efternamn + " - Tel - " + telefonnummer;
 
     let swishData = {
         version: 1,
