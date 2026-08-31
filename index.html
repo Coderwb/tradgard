@@ -20,6 +20,7 @@ body {
     font-family: Arial, Helvetica, sans-serif;
     color: white;
     min-height: 100vh;
+
     background:
         radial-gradient(circle at 20% 10%, rgba(76,255,145,0.20), transparent 25%),
         radial-gradient(circle at 80% 80%, rgba(0,180,255,0.12), transparent 25%),
@@ -35,13 +36,17 @@ body {
     width: 80px;
     height: 80px;
     margin: auto;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     font-size: 42px;
+
     background: rgba(76,255,145,0.12);
     border: 2px solid #4cff91;
     border-radius: 50%;
+
     box-shadow: 0 0 25px rgba(76,255,145,0.25);
 }
 
@@ -62,21 +67,28 @@ h1 {
     display: inline-block;
     margin-top: 15px;
     padding: 8px 18px;
+
     border-radius: 30px;
+
     background: #ff9800;
     color: #111;
+
     font-weight: bold;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
 }
 
 .container {
     width: 92%;
     max-width: 720px;
+
     margin: 15px auto 25px;
-    background: rgba(7,18,12,0.94);
     padding: 20px;
+
+    background: rgba(7,18,12,0.94);
+
     border-radius: 25px;
+
     border: 1px solid rgba(76,255,145,0.15);
+
     box-shadow: 0 0 40px rgba(0,0,0,0.35);
 }
 
@@ -88,11 +100,15 @@ h1 {
 
 .box {
     background: linear-gradient(145deg, #17251d, #111b15);
+
     padding: 18px;
     margin: 15px 0;
+
     border-radius: 17px;
+
     border: 1px solid rgba(76,255,145,0.12);
     border-left: 5px solid #4cff91;
+
     box-shadow: 0 5px 18px rgba(0,0,0,0.18);
 }
 
@@ -105,20 +121,27 @@ input[type="tel"],
 input[type="date"],
 input[type="number"] {
     width: 100%;
+
     padding: 14px;
     margin-top: 8px;
+
     border-radius: 10px;
+
     border: 1px solid #3d5a49;
+
     background: #26372d;
     color: white;
+
     font-size: 16px;
+
     outline: none;
-    transition: 0.2s;
 }
 
 input:focus {
     border-color: #4cff91;
-    box-shadow: 0 0 0 3px rgba(76,255,145,0.10);
+
+    box-shadow:
+        0 0 0 3px rgba(76,255,145,0.10);
 }
 
 input::placeholder {
@@ -128,16 +151,17 @@ input::placeholder {
 .service {
     position: relative;
     overflow: hidden;
-    transition: transform 0.2s, border-color 0.2s;
+
+    transition: transform 0.2s;
 }
 
 .service:hover {
     transform: translateY(-2px);
-    border-color: rgba(76,255,145,0.4);
 }
 
 .service-icon {
     font-size: 34px;
+
     float: left;
     margin-right: 12px;
 }
@@ -152,58 +176,74 @@ input::placeholder {
 
 .price {
     color: #76ffad;
+
     font-weight: bold;
     font-size: 17px;
 }
 
 .info {
     color: #ffd27d;
+
     font-size: 14px;
     margin-top: 6px;
 }
 
 .small {
     color: #aebdb4;
+
     font-size: 13px;
     margin-top: 7px;
-}
-
-.check-line {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    cursor: pointer;
-    padding-top: 8px;
 }
 
 input[type="checkbox"] {
     width: 20px;
     height: 20px;
+
     accent-color: #4cff91;
+}
+
+.check-line {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    cursor: pointer;
+
+    padding-top: 8px;
 }
 
 .total-box {
     position: sticky;
     bottom: 10px;
     z-index: 5;
+
     margin-top: 25px;
     padding: 20px;
+
     text-align: center;
+
     background: linear-gradient(135deg, #102c1c, #173d27);
+
     border-radius: 18px;
+
     border: 2px solid #4cff91;
+
     box-shadow: 0 8px 30px rgba(0,0,0,0.4);
 }
 
 .total-label {
     color: #c9e8d4;
+
     font-size: 15px;
 }
 
 .total-price {
     color: #00ff99;
+
     font-size: 34px;
     font-weight: bold;
+
     margin-top: 4px;
 }
 
@@ -211,14 +251,20 @@ input[type="checkbox"] {
 .swish-button,
 .back-button {
     width: 100%;
+
     padding: 18px;
     margin-top: 20px;
+
     border: none;
     border-radius: 14px;
+
     color: white;
+
     font-size: 19px;
     font-weight: bold;
+
     cursor: pointer;
+
     transition: transform 0.15s, filter 0.15s;
 }
 
@@ -243,98 +289,195 @@ input[type="checkbox"] {
 
 #sammanfattning {
     display: none;
+
     margin-top: 25px;
     padding: 20px;
+
     background: linear-gradient(145deg, #14291c, #102319);
+
     border: 2px solid #4cff91;
     border-radius: 18px;
+
     box-shadow: 0 0 25px rgba(76,255,145,0.12);
 }
 
 #sammanfattning h2 {
     margin-top: 0;
+
     color: #4cff91;
+
     font-size: 25px;
 }
 
 #detaljer {
     line-height: 1.8;
+
     font-size: 16px;
 }
 
 .screenshot-box {
     margin-top: 20px;
     padding: 17px;
+
     border-radius: 14px;
+
     background: #263c2d;
+
     border: 2px solid #4cff91;
+
     font-weight: bold;
     line-height: 1.5;
 }
 
 .screenshot-box label {
     display: flex;
+
     align-items: flex-start;
+
     gap: 12px;
+
     cursor: pointer;
 }
 
 .warning {
     display: none;
+
     margin-top: 12px;
     padding: 12px;
+
     border-radius: 10px;
+
     background: #711f1f;
+
     border: 1px solid #ff5555;
+
     text-align: center;
+
     font-weight: bold;
 }
 
+/* OM MIG */
 .about-link {
     width: 92%;
     max-width: 720px;
-    margin: 0 auto 25px;
+
+    margin: 0 auto 15px;
 }
 
 .about-link a {
     display: block;
+
     padding: 18px 20px;
+
     text-align: center;
+
     color: #4cff91;
+
     text-decoration: none;
+
     font-size: 18px;
     font-weight: bold;
+
     background: rgba(10,30,19,0.95);
+
     border: 2px solid #4cff91;
+
     border-radius: 15px;
+
     box-shadow: 0 0 20px rgba(76,255,145,0.12);
+
     transition: 0.2s;
 }
 
 .about-link a:hover {
     background: #4cff91;
     color: #082012;
+
     transform: translateY(-2px);
+}
+
+/* KONTAKT */
+.contact-box {
+    width: 92%;
+    max-width: 720px;
+
+    margin: 0 auto 25px;
+
+    padding: 20px;
+
+    text-align: center;
+
+    background: rgba(7,18,12,0.94);
+
+    border: 2px solid rgba(76,255,145,0.4);
+
+    border-radius: 18px;
+
+    box-shadow: 0 0 25px rgba(0,0,0,0.25);
+}
+
+.contact-title {
+    color: #4cff91;
+
+    font-size: 20px;
+    font-weight: bold;
+
+    margin-bottom: 12px;
+}
+
+.email-link {
+    display: inline-block;
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 16px;
+
+    padding: 10px 15px;
+
+    border-radius: 10px;
+
+    background: #173d27;
+
+    border: 1px solid #4cff91;
+
+    transition: 0.2s;
+}
+
+.email-link:hover {
+    background: #4cff91;
+    color: #082012;
 }
 
 .footer-info {
     text-align: center;
+
     color: #91a99a;
+
     font-size: 13px;
+
     line-height: 1.6;
+
     margin-top: 20px;
+
     padding-bottom: 10px;
 }
 </style>
 </head>
 
+
 <body>
 
 <div class="top">
 
-    <div class="logo">🌿</div>
+    <div class="logo">
+        🌿
+    </div>
 
-    <h1>Trädgårdshjälp</h1>
+    <h1>
+        Trädgårdshjälp
+    </h1>
 
     <p class="subtitle">
         En finare trädgård utan stress och press 🌱
@@ -355,24 +498,28 @@ input[type="checkbox"] {
     👤 Dina uppgifter
 </h2>
 
+
 <div class="box">
 
-    <h3>Förnamn</h3>
+    <h3>
+        Förnamn
+    </h3>
 
     <input
         type="text"
         id="fornamn"
         placeholder="Skriv ditt förnamn"
-        autocomplete="given-name"
     >
 
-    <h3 style="margin-top:18px;">Efternamn</h3>
+
+    <h3 style="margin-top:18px;">
+        Efternamn
+    </h3>
 
     <input
         type="text"
         id="efternamn"
         placeholder="Skriv ditt efternamn"
-        autocomplete="family-name"
     >
 
 </div>
@@ -380,13 +527,14 @@ input[type="checkbox"] {
 
 <div class="box">
 
-    <h3>📱 Telefonnummer</h3>
+    <h3>
+        📱 Telefonnummer
+    </h3>
 
     <input
         type="tel"
         id="telefonnummer"
         placeholder="Ex: 0701234567"
-        autocomplete="tel"
     >
 
 </div>
@@ -394,13 +542,14 @@ input[type="checkbox"] {
 
 <div class="box">
 
-    <h3>🏡 Adress</h3>
+    <h3>
+        🏡 Adress
+    </h3>
 
     <input
         type="text"
         id="adress"
         placeholder="Ex: Österskogsvägen 35"
-        autocomplete="street-address"
     >
 
     <div class="small">
@@ -412,7 +561,9 @@ input[type="checkbox"] {
 
 <div class="box">
 
-    <h3>📅 Datum</h3>
+    <h3>
+        📅 Datum
+    </h3>
 
     <input
         type="date"
@@ -431,11 +582,15 @@ input[type="checkbox"] {
 
 <div class="box service">
 
-    <div class="service-icon">💧</div>
+    <div class="service-icon">
+        💧
+    </div>
 
     <div class="service-content">
 
-        <h3>Vattna växter</h3>
+        <h3>
+            Vattna växter
+        </h3>
 
         <div class="price">
             50 kr/halvtimme
@@ -462,11 +617,15 @@ input[type="checkbox"] {
 
 <div class="box service">
 
-    <div class="service-icon">🌱</div>
+    <div class="service-icon">
+        🌱
+    </div>
 
     <div class="service-content">
 
-        <h3>Rensa ogräs</h3>
+        <h3>
+            Rensa ogräs
+        </h3>
 
         <div class="price">
             30 kr/halvtimme
@@ -494,11 +653,15 @@ input[type="checkbox"] {
 
 <div class="box service">
 
-    <div class="service-icon">✂️</div>
+    <div class="service-icon">
+        ✂️
+    </div>
 
     <div class="service-content">
 
-        <h3>Trimma trädgården</h3>
+        <h3>
+            Trimma trädgården
+        </h3>
 
         <div class="price">
             30 kr/halvtimme
@@ -526,11 +689,15 @@ input[type="checkbox"] {
 
 <div class="box service">
 
-    <div class="service-icon">🌳</div>
+    <div class="service-icon">
+        🌳
+    </div>
 
     <div class="service-content">
 
-        <h3>Häckklippning</h3>
+        <h3>
+            Häckklippning
+        </h3>
 
         <div class="price">
             30 kr/halvtimme
@@ -562,11 +729,15 @@ input[type="checkbox"] {
 
 <div class="box service">
 
-    <div class="service-icon">❄️</div>
+    <div class="service-icon">
+        ❄️
+    </div>
 
     <div class="service-content">
 
-        <h3>Skottning</h3>
+        <h3>
+            Skottning
+        </h3>
 
         <div class="price">
             40 kr/halvtimme
@@ -594,15 +765,19 @@ input[type="checkbox"] {
 </div>
 
 
-<!-- KRATTA LÖV -->
+<!-- KRATTA -->
 
 <div class="box service">
 
-    <div class="service-icon">🍂</div>
+    <div class="service-icon">
+        🍂
+    </div>
 
     <div class="service-content">
 
-        <h3>Kratta löv</h3>
+        <h3>
+            Kratta löv
+        </h3>
 
         <div class="price">
             40 kr/halvtimme
@@ -626,15 +801,19 @@ input[type="checkbox"] {
 </div>
 
 
-<!-- SAMLA LÖV -->
+<!-- SÄCKAR -->
 
 <div class="box service">
 
-    <div class="service-icon">🛍️</div>
+    <div class="service-icon">
+        🛍️
+    </div>
 
     <div class="service-content">
 
-        <h3>Samla löv i säckar</h3>
+        <h3>
+            Samla löv i säckar
+        </h3>
 
         <div class="price">
             40 kr/halvtimme
@@ -662,11 +841,15 @@ input[type="checkbox"] {
 
 <div class="box service">
 
-    <div class="service-icon">🪣</div>
+    <div class="service-icon">
+        🪣
+    </div>
 
     <div class="service-content">
 
-        <h3>Skölja av utemöbler</h3>
+        <h3>
+            Skölja av utemöbler
+        </h3>
 
         <div class="price">
             40 kr/halvtimme
@@ -731,7 +914,6 @@ input[type="checkbox"] {
             <input
                 type="checkbox"
                 id="screenshotTagen"
-                onchange="kontrolleraScreenshot()"
             >
 
             <span>
@@ -784,7 +966,7 @@ input[type="checkbox"] {
 </div>
 
 
-<!-- OM MIG / HEMSIDA -->
+<!-- OM MIG -->
 
 <div class="about-link">
 
@@ -795,9 +977,28 @@ input[type="checkbox"] {
     >
         👤 Läs mer om mig
         <br>
+
         <span style="font-size:14px;font-weight:normal;">
             Min hemsida
         </span>
+    </a>
+
+</div>
+
+
+<!-- E-POST LÄNGST NER -->
+
+<div class="contact-box">
+
+    <div class="contact-title">
+        📧 Kontakta oss
+    </div>
+
+    <a
+        class="email-link"
+        href="mailto:boxholmtradgard@protonmail.com"
+    >
+        ✉️ boxholmtradgard@protonmail.com
     </a>
 
 </div>
@@ -869,6 +1070,7 @@ function rakna() {
     let mobler =
         Number(document.getElementById("mobler").value) * 40;
 
+
     let total =
         vattna +
         ogras +
@@ -879,7 +1081,9 @@ function rakna() {
         sackar +
         mobler;
 
-    document.getElementById("summa").innerText = total;
+
+    document.getElementById("summa").innerText =
+        total;
 }
 
 
@@ -889,11 +1093,14 @@ function rakna() {
 
 function skottningTillaten(datum) {
 
-    let d = new Date(datum + "T12:00:00");
+    let d =
+        new Date(datum + "T12:00:00");
 
-    let manad = d.getMonth();
+    let manad =
+        d.getMonth();
 
-    let dag = d.getDate();
+    let dag =
+        d.getDate();
 
     if (manad === 11 && dag === 24) {
         return false;
@@ -905,8 +1112,7 @@ function skottningTillaten(datum) {
 
 /* ============================
    SWISH-TEXT
-   TAR BORT Å Ä Ö OCH
-   ANDRA OGILTIGA TECKEN
+   ENDAST GODKÄNDA TECKEN
 ============================ */
 
 function swishText(text) {
@@ -934,7 +1140,7 @@ function swishText(text) {
 
 
 /* ============================
-   SÄKER HTML
+   SÄKER TEXT
 ============================ */
 
 function escapeHTML(text) {
@@ -970,6 +1176,7 @@ function visaBokning() {
     let datum =
         document.getElementById("datum").value;
 
+
     let vattna =
         document.getElementById("vattna").checked;
 
@@ -994,8 +1201,11 @@ function visaBokning() {
     let mobler =
         Number(document.getElementById("mobler").value) || 0;
 
+
     let summa =
-        Number(document.getElementById("summa").innerText) || 0;
+        Number(
+            document.getElementById("summa").innerText
+        ) || 0;
 
 
     if (!fornamn || !efternamn) {
@@ -1153,13 +1363,13 @@ function visaBokning() {
 
     bokningsdata = {
 
-        fornamn: fornamn,
-        efternamn: efternamn,
-        telefon: telefon,
-        adress: adress,
-        datum: datum,
-        tjanster: tjanster,
-        summa: summa
+        fornamn,
+        efternamn,
+        telefon,
+        adress,
+        datum,
+        tjanster,
+        summa
 
     };
 
@@ -1173,20 +1383,24 @@ function visaBokning() {
         ) +
         "<br>";
 
+
     html +=
         "<strong>📱 Telefon:</strong> " +
         escapeHTML(telefon) +
         "<br>";
+
 
     html +=
         "<strong>🏡 Adress:</strong> " +
         escapeHTML(adress) +
         "<br>";
 
+
     html +=
         "<strong>📅 Datum:</strong> " +
         escapeHTML(datum) +
         "<br><br>";
+
 
     html +=
         "<strong>🛠️ Hjälp med:</strong><br>";
@@ -1232,31 +1446,6 @@ function visaBokning() {
 
 
 /* ============================
-   SKÄRMBILDSRUTA
-============================ */
-
-function kontrolleraScreenshot() {
-
-    let checkbox =
-        document.getElementById("screenshotTagen");
-
-    let warning =
-        document.getElementById("screenshotWarning");
-
-
-    if (checkbox.checked) {
-
-        warning.style.display = "none";
-
-    } else {
-
-        warning.style.display = "block";
-
-    }
-}
-
-
-/* ============================
    ÖPPNA SWISH
 ============================ */
 
@@ -1268,8 +1457,10 @@ function oppnaSwish() {
 
     if (!screenshot) {
 
-        document.getElementById("screenshotWarning").style.display =
-            "block";
+        document.getElementById(
+            "screenshotWarning"
+        ).style.display = "block";
+
 
         alert(
             "Ta först en skärmbild av bokningen och kryssa sedan i rutan."
@@ -1290,8 +1481,10 @@ function oppnaSwish() {
 
 
     /*
-       Endast tillåtna tecken skickas
-       till Swish.
+       Swish-beskrivningen innehåller
+       endast bokstäver, siffror och mellanslag.
+       Inga bindestreck, ÅÄÖ eller andra
+       ogiltiga tecken.
     */
 
     let kortText =
@@ -1305,10 +1498,6 @@ function oppnaSwish() {
     kortText =
         swishText(kortText);
 
-
-    /*
-       Håll beskrivningen kort.
-    */
 
     if (kortText.length > 50) {
 
@@ -1357,18 +1546,23 @@ function oppnaSwish() {
 
 function stangSammanfattning() {
 
-    document.getElementById("sammanfattning").style.display =
-        "none";
+    document.getElementById(
+        "sammanfattning"
+    ).style.display = "none";
+
 
     window.scrollTo({
+
         top: 0,
+
         behavior: "smooth"
+
     });
 }
 
 
 /* ============================
-   STARTA PRIS
+   START
 ============================ */
 
 rakna();
