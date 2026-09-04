@@ -1,18 +1,12 @@
 <!DOCTYPE html>
 <html lang="sv">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Boxholm Trädgårdshjälp 🌿</title>
+<title>Trädgårdshjälp i Boxholm</title>
 
 <style>
-
-/* =========================
-   GRUND
-========================= */
-
 * {
     box-sizing: border-box;
 }
@@ -23,1408 +17,707 @@ html {
 
 body {
     margin: 0;
-    min-height: 100vh;
-
     font-family: Arial, Helvetica, sans-serif;
-
-    color: white;
-
     background:
-        radial-gradient(circle at 15% 10%, rgba(0,255,140,0.18), transparent 25%),
-        radial-gradient(circle at 85% 30%, rgba(0,180,255,0.12), transparent 25%),
-        radial-gradient(circle at 50% 100%, rgba(50,255,120,0.12), transparent 30%),
-        linear-gradient(135deg, #04130b, #092619, #0b4228);
-
+        radial-gradient(circle at 20% 20%, rgba(40, 255, 100, 0.15), transparent 25%),
+        radial-gradient(circle at 80% 80%, rgba(0, 180, 70, 0.15), transparent 25%),
+        #06140b;
+    color: white;
+    min-height: 100vh;
     overflow-x: hidden;
 }
 
-
 /* =========================
-   ANIMERADE BUBBLOR
+   LOADING
 ========================= */
 
-body::before,
-body::after {
-    content: "";
+#loading {
     position: fixed;
+    inset: 0;
+    background: #031008;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+    flex-direction: column;
+}
 
-    width: 250px;
-    height: 250px;
+.loadingText {
+    font-size: 55px;
+    font-weight: bold;
+    color: #31ff68;
+    text-shadow:
+        0 0 10px #31ff68,
+        0 0 30px #31ff68,
+        0 0 60px #31ff68;
+    animation: pulse 1s infinite alternate;
+}
 
-    border-radius: 50%;
+.complete {
+    display: none;
+    font-size: 45px;
+    color: #55ff88;
+    font-weight: bold;
+    text-shadow: 0 0 30px #55ff88;
+}
 
-    background: rgba(76,255,145,0.06);
+@keyframes pulse {
+    from {
+        transform: scale(1);
+        opacity: 0.6;
+    }
 
-    filter: blur(5px);
+    to {
+        transform: scale(1.08);
+        opacity: 1;
+    }
+}
 
-    animation: floatBubble 8s ease-in-out infinite;
+/* =========================
+   FLOATING LEAVES
+========================= */
 
+.leaf {
+    position: fixed;
+    font-size: 25px;
+    opacity: 0.25;
+    animation: fall linear infinite;
     pointer-events: none;
-
-    z-index: -1;
+    z-index: 0;
 }
 
-body::before {
-    top: 5%;
-    left: -100px;
+@keyframes fall {
+    from {
+        transform: translateY(-100px) rotate(0deg);
+    }
+
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
 }
 
-body::after {
-    bottom: 5%;
-    right: -100px;
+.leaf:nth-child(1) {
+    left: 5%;
+    animation-duration: 10s;
+}
 
+.leaf:nth-child(2) {
+    left: 20%;
+    animation-duration: 14s;
+    animation-delay: 2s;
+}
+
+.leaf:nth-child(3) {
+    left: 40%;
+    animation-duration: 12s;
+    animation-delay: 4s;
+}
+
+.leaf:nth-child(4) {
+    left: 60%;
+    animation-duration: 16s;
+}
+
+.leaf:nth-child(5) {
+    left: 80%;
+    animation-duration: 11s;
     animation-delay: 3s;
 }
 
-@keyframes floatBubble {
-
-    0%,100% {
-        transform: translateY(0) scale(1);
-    }
-
-    50% {
-        transform: translateY(-40px) scale(1.15);
-    }
+.leaf:nth-child(6) {
+    left: 92%;
+    animation-duration: 15s;
 }
 
-
 /* =========================
-   TOPP
+   HEADER
 ========================= */
 
-.hero {
+header {
+    position: relative;
+    z-index: 2;
     text-align: center;
-
-    padding: 35px 15px 20px;
+    padding: 70px 20px 40px;
 }
 
 .logo {
-    width: 95px;
-    height: 95px;
-
-    margin: auto;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    font-size: 52px;
-
-    border-radius: 50%;
-
-    background:
-        linear-gradient(145deg, #123d25, #071a10);
-
-    border: 3px solid #4cff91;
-
-    box-shadow:
-        0 0 20px rgba(76,255,145,0.35),
-        inset 0 0 20px rgba(76,255,145,0.08);
-
-    animation: logoPulse 3s ease-in-out infinite;
+    font-size: 70px;
+    animation: floatLogo 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px #20ff61);
 }
 
-@keyframes logoPulse {
-
-    0%,100% {
-        box-shadow:
-            0 0 20px rgba(76,255,145,0.3);
+@keyframes floatLogo {
+    0%, 100% {
+        transform: translateY(0);
     }
 
     50% {
-        box-shadow:
-            0 0 40px rgba(76,255,145,0.55);
+        transform: translateY(-10px);
     }
 }
 
-.hero h1 {
-    margin: 17px 0 5px;
-
-    font-size: clamp(2.2rem, 9vw, 3.5rem);
-
-    color: #4cff91;
-
-    text-shadow:
-        0 0 15px rgba(76,255,145,0.35);
+h1 {
+    margin: 10px 0;
+    font-size: clamp(38px, 8vw, 75px);
+    background: linear-gradient(
+        90deg,
+        #21ff63,
+        #b0ffbf,
+        #21ff63
+    );
+    background-size: 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: greenMove 4s linear infinite;
 }
 
-.hero p {
-    max-width: 650px;
+@keyframes greenMove {
+    from {
+        background-position: 0%;
+    }
 
+    to {
+        background-position: 200%;
+    }
+}
+
+.subtitle {
+    font-size: 20px;
+    color: #c8ffd6;
+}
+
+/* =========================
+   MAIN
+========================= */
+
+main {
+    position: relative;
+    z-index: 2;
+    width: min(1000px, 94%);
     margin: auto;
-
-    color: #d8fbe4;
-
-    font-size: 17px;
-
-    line-height: 1.6;
 }
 
-.badge {
-    display: inline-block;
+/* =========================
+   CARDS
+========================= */
 
-    margin-top: 16px;
-
-    padding: 9px 18px;
-
-    border-radius: 30px;
-
-    background: linear-gradient(135deg, #ffb300, #ff8c00);
-
-    color: #151515;
-
-    font-weight: bold;
-
+.card {
+    background: rgba(10, 35, 19, 0.85);
+    border: 1px solid rgba(50, 255, 105, 0.3);
+    border-radius: 25px;
+    padding: 25px;
+    margin: 25px 0;
     box-shadow:
-        0 5px 20px rgba(255,160,0,0.2);
+        0 0 20px rgba(25, 255, 80, 0.08),
+        inset 0 0 30px rgba(20, 255, 70, 0.03);
+    backdrop-filter: blur(10px);
+    animation: cardAppear 0.8s ease;
 }
 
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card h2 {
+    margin-top: 0;
+    color: #48ff78;
+}
 
 /* =========================
-   HUVUDCONTAINER
+   SERVICES
 ========================= */
 
-.container {
-    width: 92%;
-    max-width: 760px;
-
-    margin: 10px auto 30px;
-
-    padding: 22px;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(8,24,15,0.97),
-            rgba(6,18,12,0.97)
-        );
-
-    border-radius: 28px;
-
-    border: 1px solid rgba(76,255,145,0.18);
-
-    box-shadow:
-        0 20px 60px rgba(0,0,0,0.35);
+.services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
 }
-
-
-/* =========================
-   RUBRIKER
-========================= */
-
-.section-title {
-    margin: 12px 0 15px;
-
-    color: #4cff91;
-
-    font-size: 23px;
-}
-
-
-/* =========================
-   INFORMATIONSRUTA
-========================= */
-
-.welcome {
-    padding: 18px;
-
-    margin-bottom: 20px;
-
-    border-radius: 18px;
-
-    background:
-        linear-gradient(
-            135deg,
-            rgba(76,255,145,0.10),
-            rgba(0,180,255,0.06)
-        );
-
-    border: 1px solid rgba(76,255,145,0.2);
-
-    line-height: 1.6;
-}
-
-.welcome strong {
-    color: #4cff91;
-}
-
-
-/* =========================
-   BOXAR
-========================= */
-
-.box {
-    background:
-        linear-gradient(145deg, #172a1e, #101d15);
-
-    padding: 18px;
-
-    margin: 15px 0;
-
-    border-radius: 18px;
-
-    border: 1px solid rgba(76,255,145,0.10);
-
-    border-left: 5px solid #4cff91;
-
-    box-shadow:
-        0 7px 20px rgba(0,0,0,0.18);
-
-    transition:
-        transform 0.2s,
-        border-color 0.2s;
-}
-
-.box:hover {
-    transform: translateY(-3px);
-
-    border-color: rgba(76,255,145,0.35);
-}
-
-.box h3 {
-    margin: 0 0 10px;
-}
-
-
-/* =========================
-   INPUT
-========================= */
-
-input[type="text"],
-input[type="tel"],
-input[type="date"],
-input[type="number"] {
-
-    width: 100%;
-
-    padding: 14px;
-
-    margin-top: 7px;
-
-    border-radius: 11px;
-
-    border: 1px solid #385543;
-
-    background: #24372b;
-
-    color: white;
-
-    font-size: 16px;
-
-    outline: none;
-}
-
-input:focus {
-
-    border-color: #4cff91;
-
-    box-shadow:
-        0 0 0 3px rgba(76,255,145,0.10);
-}
-
-input::placeholder {
-    color: #a9b8ae;
-}
-
-
-/* =========================
-   TJÄNST
-========================= */
 
 .service {
-    position: relative;
-
-    overflow: hidden;
+    background: linear-gradient(
+        145deg,
+        rgba(22, 80, 40, 0.7),
+        rgba(5, 30, 14, 0.9)
+    );
+    border: 1px solid rgba(60, 255, 100, 0.25);
+    border-radius: 20px;
+    padding: 20px;
+    transition: 0.3s;
 }
 
-.service::after {
-    content: "";
-
-    position: absolute;
-
-    width: 80px;
-    height: 80px;
-
-    right: -30px;
-    top: -30px;
-
-    border-radius: 50%;
-
-    background: rgba(76,255,145,0.05);
+.service:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: #37ff6c;
+    box-shadow: 0 0 25px rgba(50, 255, 100, 0.25);
 }
 
-.service-icon {
-    float: left;
-
-    font-size: 38px;
-
-    margin-right: 14px;
-}
-
-.service-content {
-    overflow: hidden;
+.serviceTitle {
+    font-size: 20px;
+    font-weight: bold;
+    color: #68ff91;
 }
 
 .price {
-    color: #4cff91;
-
-    font-size: 17px;
-
-    font-weight: bold;
-
-    margin-bottom: 5px;
+    margin-top: 8px;
+    color: #d9ffe2;
 }
 
-.info {
-    color: #ffd36b;
-
-    font-size: 14px;
-
-    margin: 6px 0;
+.service input {
+    width: 100%;
+    margin-top: 12px;
 }
-
-.small {
-    color: #9fb2a6;
-
-    font-size: 13px;
-
-    margin-top: 7px;
-}
-
 
 /* =========================
-   CHECKBOX
+   INPUTS
 ========================= */
 
-.check-line {
-    display: flex;
-
-    align-items: center;
-
-    gap: 10px;
-
-    cursor: pointer;
-
-    margin-top: 10px;
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 6px;
+    color: #bfffcf;
+    font-weight: bold;
 }
 
-input[type="checkbox"] {
-
-    width: 21px;
-    height: 21px;
-
-    accent-color: #4cff91;
-
-    cursor: pointer;
+input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 13px;
+    border: 1px solid rgba(70, 255, 110, 0.35);
+    background: #061b0d;
+    color: white;
+    font-size: 16px;
+    outline: none;
+    transition: 0.25s;
 }
 
+input:focus {
+    border-color: #38ff6d;
+    box-shadow: 0 0 15px rgba(50, 255, 100, 0.2);
+}
 
 /* =========================
    TOTAL
 ========================= */
 
-.total-box {
-
-    margin-top: 25px;
-
-    padding: 22px;
-
+.totalBox {
     text-align: center;
-
+    padding: 25px;
     border-radius: 20px;
-
-    background:
-        linear-gradient(
-            135deg,
-            #102d1c,
-            #173e28
-        );
-
-    border: 2px solid #4cff91;
-
-    box-shadow:
-        0 0 30px rgba(76,255,145,0.10);
+    background: linear-gradient(
+        135deg,
+        #0d5127,
+        #082b15
+    );
+    border: 1px solid #36ff6b;
+    box-shadow: 0 0 25px rgba(40, 255, 100, 0.15);
 }
 
-.total-label {
-    color: #c9e8d3;
-
-    font-size: 15px;
-}
-
-.total-price {
-
-    margin-top: 5px;
-
-    color: #00ff99;
-
-    font-size: 38px;
-
+#total {
+    font-size: 45px;
     font-weight: bold;
-
-    text-shadow:
-        0 0 15px rgba(0,255,153,0.25);
+    color: #52ff82;
+    text-shadow: 0 0 20px #30ff67;
 }
-
 
 /* =========================
-   KNAPPAR
+   SUMMARY
 ========================= */
 
-button {
-
-    width: 100%;
-
+#summary {
+    display: none;
+    white-space: pre-line;
+    background: #04160a;
+    border-radius: 15px;
     padding: 18px;
-
-    margin-top: 20px;
-
-    border: none;
-
-    border-radius: 15px;
-
-    color: white;
-
-    font-size: 19px;
-
-    font-weight: bold;
-
-    cursor: pointer;
-
-    transition:
-        transform 0.15s,
-        filter 0.15s,
-        box-shadow 0.15s;
+    border-left: 4px solid #3cff70;
+    line-height: 1.7;
 }
-
-button:hover {
-
-    transform: translateY(-3px);
-
-    filter: brightness(1.1);
-}
-
-.main-button {
-
-    background:
-        linear-gradient(135deg, #00a86b, #00d084);
-
-    box-shadow:
-        0 8px 25px rgba(0,200,120,0.18);
-}
-
-.swish-button {
-
-    background:
-        linear-gradient(135deg, #087dcc, #229bea);
-
-    box-shadow:
-        0 8px 25px rgba(20,150,240,0.20);
-}
-
-.back-button {
-    background:
-        linear-gradient(135deg, #444, #5a5a5a);
-}
-
 
 /* =========================
-   SAMMANFATTNING
+   CHECKBOX
 ========================= */
 
-#sammanfattning {
-
-    display: none;
-
-    margin-top: 25px;
-
-    padding: 21px;
-
-    border-radius: 20px;
-
-    background:
-        linear-gradient(
-            145deg,
-            #132a1c,
-            #0e2116
-        );
-
-    border: 2px solid #4cff91;
-
-    box-shadow:
-        0 0 30px rgba(76,255,145,0.12);
-}
-
-#sammanfattning h2 {
-
-    margin-top: 0;
-
-    color: #4cff91;
-}
-
-#detaljer {
-
-    line-height: 1.9;
-
-    font-size: 16px;
-}
-
-
-/* =========================
-   SCREENSHOT
-========================= */
-
-.screenshot-box {
-
-    margin-top: 20px;
-
-    padding: 17px;
-
-    border-radius: 15px;
-
-    background:
-        linear-gradient(
-            135deg,
-            #213b2b,
-            #1a3022
-        );
-
-    border: 2px solid #4cff91;
-
-    line-height: 1.5;
-}
-
-.screenshot-box label {
-
+.checkbox {
     display: flex;
-
-    align-items: flex-start;
-
-    gap: 12px;
-
-    cursor: pointer;
-}
-
-
-/* =========================
-   VARNING
-========================= */
-
-.warning {
-
-    display: none;
-
-    margin-top: 12px;
-
-    padding: 13px;
-
-    border-radius: 12px;
-
-    background: #651e1e;
-
-    border: 1px solid #ff5555;
-
-    color: white;
-
-    font-weight: bold;
-
-    text-align: center;
-}
-
-
-/* =========================
-   TIPS
-========================= */
-
-.tip-box {
-
+    align-items: center;
+    gap: 10px;
     margin-top: 20px;
-
-    padding: 17px;
-
-    border-radius: 16px;
-
-    background: rgba(255,193,7,0.07);
-
-    border: 1px solid rgba(255,193,7,0.25);
-
-    color: #ffe4a3;
-
-    line-height: 1.6;
 }
 
+.checkbox input {
+    width: auto;
+    transform: scale(1.3);
+}
 
 /* =========================
-   OM MIG
+   BUTTON
 ========================= */
 
-.about-link {
-
-    width: 92%;
-
-    max-width: 760px;
-
-    margin: 0 auto 15px;
-}
-
-.about-link a {
-
-    display: block;
-
-    padding: 19px;
-
-    text-align: center;
-
-    text-decoration: none;
-
-    color: #4cff91;
-
-    font-size: 18px;
-
-    font-weight: bold;
-
-    background:
-        rgba(7,20,13,0.95);
-
-    border: 2px solid #4cff91;
-
-    border-radius: 17px;
-
-    box-shadow:
-        0 0 20px rgba(76,255,145,0.10);
-
-    transition: 0.2s;
-}
-
-.about-link a:hover {
-
-    background: #4cff91;
-
-    color: #062011;
-
-    transform: translateY(-3px);
-}
-
-
-/* =========================
-   KONTAKT
-========================= */
-
-.contact-box {
-
-    width: 92%;
-
-    max-width: 760px;
-
-    margin: 0 auto 20px;
-
-    padding: 22px;
-
-    text-align: center;
-
-    background:
-        rgba(7,20,13,0.96);
-
-    border: 2px solid rgba(76,255,145,0.35);
-
-    border-radius: 19px;
-
-    box-shadow:
-        0 10px 35px rgba(0,0,0,0.25);
-}
-
-.contact-title {
-
-    color: #4cff91;
-
+.swishButton {
+    width: 100%;
+    margin-top: 20px;
+    padding: 18px;
+    border: none;
+    border-radius: 18px;
+    background: linear-gradient(
+        90deg,
+        #16a34a,
+        #35ff70,
+        #16a34a
+    );
+    background-size: 200%;
+    color: #001b08;
     font-size: 21px;
-
     font-weight: bold;
-
-    margin-bottom: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+    animation: buttonGlow 3s linear infinite;
 }
 
-.email-link {
-
-    display: inline-block;
-
-    max-width: 100%;
-
-    padding: 11px 15px;
-
-    border-radius: 11px;
-
-    background: #173c26;
-
-    border: 1px solid #4cff91;
-
-    color: white;
-
-    text-decoration: none;
-
-    font-size: 16px;
-
-    word-break: break-word;
-
-    transition: 0.2s;
+.swishButton:hover {
+    transform: scale(1.03);
+    box-shadow:
+        0 0 20px #35ff70,
+        0 0 50px rgba(53, 255, 112, 0.3);
 }
 
-.email-link:hover {
+@keyframes buttonGlow {
+    from {
+        background-position: 0%;
+    }
 
-    background: #4cff91;
-
-    color: #062011;
+    to {
+        background-position: 200%;
+    }
 }
 
+/* =========================
+   INFO
+========================= */
+
+.info {
+    text-align: center;
+    color: #bfffcf;
+    line-height: 1.7;
+}
 
 /* =========================
    FOOTER
 ========================= */
 
 footer {
-
-    padding: 20px;
-
+    position: relative;
+    z-index: 2;
     text-align: center;
-
-    color: #8da597;
-
-    font-size: 13px;
-
-    line-height: 1.7;
+    padding: 40px 20px;
+    color: #9effb6;
 }
 
+footer a {
+    color: #4dff7d;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
 
 /* =========================
-   MOBIL
+   MOBILE
 ========================= */
 
-@media (max-width: 500px) {
+@media (max-width: 600px) {
 
-    .container {
-        padding: 16px;
-        border-radius: 21px;
-    }
-
-    .hero {
-        padding-top: 25px;
+    header {
+        padding-top: 45px;
     }
 
     .logo {
-        width: 82px;
-        height: 82px;
-        font-size: 44px;
+        font-size: 50px;
     }
 
-    .hero h1 {
-        font-size: 2.25rem;
+    .subtitle {
+        font-size: 16px;
     }
 
-    .service-icon {
-        font-size: 31px;
+    .card {
+        padding: 18px;
     }
 
-    .total-price {
-        font-size: 34px;
+    #total {
+        font-size: 36px;
     }
-
 }
-
 </style>
 </head>
 
-
 <body>
 
+<!-- LOADING -->
+<div id="loading">
+    <div id="loadingText" class="loadingText">LOADING</div>
+    <div id="completeText" class="complete">COMPLETE ✓</div>
+</div>
 
-<!-- =========================
-     HERO
-========================= -->
+<!-- FALLANDE LÖV -->
+<div class="leaf">🍃</div>
+<div class="leaf">🌿</div>
+<div class="leaf">🍃</div>
+<div class="leaf">🌱</div>
+<div class="leaf">🍃</div>
+<div class="leaf">🌿</div>
 
-<header class="hero">
+<header>
 
-    <div class="logo">
-        🌿
-    </div>
+    <div class="logo">🌱</div>
 
-    <h1>
-        Trädgårdshjälp
-    </h1>
+    <h1>Trädgårdshjälp i Boxholm</h1>
 
-    <p>
-        🌱 Enkel hjälp utomhus i Boxholm.
-        <br>
-        Små jobb • Finare trädgård • Ingen stress
-    </p>
-
-    <div class="badge">
-        📍 ENDAST BOXHOLM
+    <div class="subtitle">
+        En enklare och finare trädgård – utan stress och press!
     </div>
 
 </header>
 
+<main>
 
-<!-- =========================
-     HUVUD
-========================= -->
+<!-- INFO -->
+<section class="card">
 
-<div class="container">
+    <h2>🌿 Våra tjänster</h2>
 
+    <div class="services">
 
-<div class="welcome">
+        <div class="service">
+            <div class="serviceTitle">💧 Vattning</div>
+            <div class="price">50 kr/halvtimme</div>
+            <input
+                type="number"
+                id="vattning"
+                min="0"
+                value="0"
+                placeholder="Antal halvtimmar">
+        </div>
 
-    👋 <strong>Välkommen!</strong>
+        <div class="service">
+            <div class="serviceTitle">🌱 Rensa ogräs</div>
+            <div class="price">30 kr/halvtimme</div>
+            <input
+                type="number"
+                id="ogras"
+                min="0"
+                value="0"
+                placeholder="Antal halvtimmar">
+        </div>
 
-    <br><br>
+        <div class="service">
+            <div class="serviceTitle">✂️ Trimma trädgården</div>
+            <div class="price">30 kr/halvtimme</div>
+            <input
+                type="number"
+                id="trim"
+                min="0"
+                value="0"
+                placeholder="Antal halvtimmar">
+        </div>
 
-    Behöver du hjälp med något enkelt utomhus?
-    Här kan du välja vad du behöver hjälp med,
-    fylla i dina uppgifter och se priset direkt.
+        <div class="service">
+            <div class="serviceTitle">🌳 Häckklippning</div>
+            <div class="price">
+                30 kr/halvtimme<br>
+                Max höjd: 1,50 meter
+            </div>
+            <input
+                type="number"
+                id="hack"
+                min="0"
+                value="0"
+                placeholder="Antal halvtimmar">
+        </div>
 
-    <br><br>
+        <div class="service">
+            <div class="serviceTitle">❄️ Skottning</div>
+            <div class="price">
+                40 kr/halvtimme<br>
+                Ej den 24 december
+            </div>
+            <input
+                type="number"
+                id="skottning"
+                min="0"
+                value="0"
+                placeholder="Antal halvtimmar">
+        </div>
 
-    💚 Tack för att du använder Boxholm Trädgårdshjälp!
+        <div class="service">
+            <div class="serviceTitle">🍂 Kratta löv</div>
+            <div class="price">30 kr/halvtimme</div>
+            <input
+                type="number"
+                id="kratta"
+                min="0"
+                value="0"
+                placeholder="Antal halvtimmar">
+        </div>
 
-</div>
+        <div class="service">
+            <div class="serviceTitle">🧺 Samla löv i säckar</div>
+            <div class="price">30 kr/halvtimme</div>
+            <input
+                type="number"
+                id="samla"
+                min="0"
+                value="0"
+                placeholder="Antal halvtimmar">
+        </div>
 
+        <div class="service">
+            <div class="serviceTitle">🪑 Skölja av utemöbler</div>
+            <div class="price">30 kr/halvtimme</div>
+            <input
+                type="number"
+                id="mobler"
+                min="0"
+                value="0"
+                placeholder="Antal halvtimmar">
+        </div>
 
-<!-- =========================
-     UPPGIFTER
-========================= -->
+    </div>
 
-<h2 class="section-title">
-    👤 Dina uppgifter
-</h2>
+</section>
 
+<!-- PERSONUPPGIFTER -->
+<section class="card">
 
-<div class="box">
+    <h2>📋 Dina uppgifter</h2>
 
-    <h3>
-        Förnamn
-    </h3>
-
+    <label for="fornamn">Förnamn</label>
     <input
         type="text"
         id="fornamn"
-        placeholder="Skriv förnamn"
-    >
+        placeholder="Exempel: Aron">
 
-
-    <h3 style="margin-top:18px;">
-        Efternamn
-    </h3>
-
+    <label for="efternamn">Efternamn</label>
     <input
         type="text"
         id="efternamn"
-        placeholder="Skriv efternamn"
-    >
+        placeholder="Exempel: Nordqvist">
 
-</div>
-
-
-<div class="box">
-
-    <h3>
-        📱 Telefonnummer
-    </h3>
-
+    <label for="telefon">Telefonnummer</label>
     <input
         type="tel"
-        id="telefonnummer"
-        placeholder="Ex: 0701234567"
-    >
+        id="telefon"
+        placeholder="Exempel: 0723782629">
 
-</div>
-
-
-<div class="box">
-
-    <h3>
-        🏡 Adress
-    </h3>
-
+    <label for="adress">Adress i Boxholm</label>
     <input
         type="text"
         id="adress"
-        placeholder="Ex: Österskogsvägen 35"
-    >
+        placeholder="Exempel: Storgatan 12">
 
-    <div class="small">
-        📍 Endast adresser i Boxholm.
-    </div>
-
-</div>
-
-
-<div class="box">
-
-    <h3>
-        📅 Datum
-    </h3>
-
+    <label for="datum">Datum</label>
     <input
         type="date"
-        id="datum"
-    >
+        id="datum">
 
-</div>
+</section>
 
+<!-- TOTAL -->
+<section class="card">
 
-<!-- =========================
-     TJÄNSTER
-========================= -->
+    <div class="totalBox">
 
-<h2 class="section-title">
-    🛠️ Vad behöver du hjälp med?
-</h2>
+        <div>💰 Totalt pris</div>
 
-
-<!-- VATTNING -->
-
-<div class="box service">
-
-    <div class="service-icon">
-        💧
-    </div>
-
-    <div class="service-content">
-
-        <h3>
-            Vattna växter
-        </h3>
-
-        <div class="price">
-            50 kr/halvtimme
+        <div id="total">
+            0 kr
         </div>
 
-        <label class="check-line">
+    </div>
 
-            <input
-                type="checkbox"
-                id="vattna"
-                onchange="rakna()"
-            >
+</section>
 
-            Välj vattning
+<!-- BOKNING -->
+<section class="card">
 
+    <h2>📝 Din bokning</h2>
+
+    <div id="summary">
+    </div>
+
+    <div class="checkbox">
+
+        <input
+            type="checkbox"
+            id="screenshot">
+
+        <label for="screenshot">
+            Jag har tagit en skärmbild av min bokning
         </label>
 
     </div>
 
-</div>
-
-
-<!-- OGRÄS -->
-
-<div class="box service">
-
-    <div class="service-icon">
-        🌱
-    </div>
-
-    <div class="service-content">
-
-        <h3>
-            Rensa ogräs
-        </h3>
-
-        <div class="price">
-            30 kr/halvtimme
-        </div>
-
-        <input
-            type="number"
-            id="ogras"
-            value="0"
-            min="0"
-            step="1"
-            oninput="rakna()"
-        >
-
-        <div class="small">
-            Antal halvtimmar
-        </div>
-
-    </div>
-
-</div>
-
-
-<!-- TRIM -->
-
-<div class="box service">
-
-    <div class="service-icon">
-        ✂️
-    </div>
-
-    <div class="service-content">
-
-        <h3>
-            Trimma trädgården
-        </h3>
-
-        <div class="price">
-            30 kr/halvtimme
-        </div>
-
-        <input
-            type="number"
-            id="trim"
-            value="0"
-            min="0"
-            step="1"
-            oninput="rakna()"
-        >
-
-        <div class="small">
-            Antal halvtimmar
-        </div>
-
-    </div>
-
-</div>
-
-
-<!-- HÄCK -->
-
-<div class="box service">
-
-    <div class="service-icon">
-        🌳
-    </div>
-
-    <div class="service-content">
-
-        <h3>
-            Häckklippning
-        </h3>
-
-        <div class="price">
-            30 kr/halvtimme
-        </div>
-
-        <div class="info">
-            ⚠️ Maxhöjd 1,50 meter
-        </div>
-
-        <input
-            type="number"
-            id="hack"
-            value="0"
-            min="0"
-            step="1"
-            oninput="rakna()"
-        >
-
-        <div class="small">
-            Antal halvtimmar
-        </div>
-
-    </div>
-
-</div>
-
-
-<!-- SKOTTNING -->
-
-<div class="box service">
-
-    <div class="service-icon">
-        ❄️
-    </div>
-
-    <div class="service-content">
-
-        <h3>
-            Skottning
-        </h3>
-
-        <div class="price">
-            40 kr/halvtimme
-        </div>
-
-        <div class="info">
-            Endast före eller efter 24 december.
-        </div>
-
-        <input
-            type="number"
-            id="skottning"
-            value="0"
-            min="0"
-            step="1"
-            oninput="rakna()"
-        >
-
-        <div class="small">
-            Antal halvtimmar
-        </div>
-
-    </div>
-
-</div>
-
-
-<!-- KRATTA -->
-
-<div class="box service">
-
-    <div class="service-icon">
-        🍂
-    </div>
-
-    <div class="service-content">
-
-        <h3>
-            Kratta löv
-        </h3>
-
-        <div class="price">
-            40 kr/halvtimme
-        </div>
-
-        <input
-            type="number"
-            id="kratta"
-            value="0"
-            min="0"
-            step="1"
-            oninput="rakna()"
-        >
-
-        <div class="small">
-            Antal halvtimmar
-        </div>
-
-    </div>
-
-</div>
-
-
-<!-- SAMLA LÖV -->
-
-<div class="box service">
-
-    <div class="service-icon">
-        🛍️
-    </div>
-
-    <div class="service-content">
-
-        <h3>
-            Samla löv i säckar
-        </h3>
-
-        <div class="price">
-            40 kr/halvtimme
-        </div>
-
-        <input
-            type="number"
-            id="sackar"
-            value="0"
-            min="0"
-            step="1"
-            oninput="rakna()"
-        >
-
-        <div class="small">
-            Antal halvtimmar
-        </div>
-
-    </div>
-
-</div>
-
-
-<!-- UTEMÖBLER -->
-
-<div class="box service">
-
-    <div class="service-icon">
-        🪣
-    </div>
-
-    <div class="service-content">
-
-        <h3>
-            Skölja av utemöbler
-        </h3>
-
-        <div class="price">
-            40 kr/halvtimme
-        </div>
-
-        <input
-            type="number"
-            id="mobler"
-            value="0"
-            min="0"
-            step="1"
-            oninput="rakna()"
-        >
-
-        <div class="small">
-            Antal halvtimmar
-        </div>
-
-    </div>
-
-</div>
-
-
-<!-- =========================
-     TOTAL
-========================= -->
-
-<div class="total-box">
-
-    <div class="total-label">
-        💰 TOTALT
-    </div>
-
-    <div class="total-price">
-        <span id="summa">0</span> kr
-    </div>
-
-</div>
-
-
-<button
-    class="main-button"
-    onclick="visaBokning()"
->
-    📋 Granska bokning
-</button>
-
-
-<!-- =========================
-     SAMMANFATTNING
-========================= -->
-
-<div id="sammanfattning">
-
-    <h2>
-        📋 Din bokning
-    </h2>
-
-    <div id="detaljer"></div>
-
-
-    <div class="screenshot-box">
-
-        <label>
-
-            <input
-                type="checkbox"
-                id="screenshotTagen"
-            >
-
-            <span>
-                📸 Jag har tagit en skärmbild av min bokning
-                och sparat den.
-            </span>
-
-        </label>
-
-    </div>
-
-
-    <div
-        class="warning"
-        id="screenshotWarning"
-    >
-        ⚠️ Du måste ta en skärmbild och kryssa i rutan
-        innan du kan öppna Swish.
-    </div>
-
-
     <button
-        class="swish-button"
-        onclick="oppnaSwish()"
-    >
-        💙 Öppna Swish
+        class="swishButton"
+        onclick="betala()">
+
+        💚 Boka och öppna Swish
+
     </button>
 
+</section>
 
-    <button
-        class="back-button"
-        onclick="stangSammanfattning()"
-    >
-        ✏️ Ändra bokning
-    </button>
+<!-- INFO -->
+<section class="card">
 
-</div>
+    <h2>📍 Viktigt</h2>
 
+    <div class="info">
 
-<div class="tip-box">
+        <p>
+            Tjänsten gäller endast i <strong>Boxholm</strong>.
+        </p>
 
-    💡 <strong>Tips:</strong>
-    Ta alltid en skärmbild av bokningen innan du går vidare
-    till Swish.
+        <p>
+            Ange en riktig adress i Boxholm så att bokningen
+            kan genomföras.
+        </p>
 
-</div>
+        <p>
+            Betalning sker via Swish.
+        </p>
 
+        <p>
+            Swishnummer: <strong>0723782629</strong>
+        </p>
 
-</div>
-
-
-<!-- =========================
-     OM MIG
-========================= -->
-
-<div class="about-link">
-
-    <a
-        href="https://coderwb.github.io/om"
-        target="_blank"
-        rel="noopener"
-    >
-
-        👤 Läs mer om mig
-
-        <br>
-
-        <span style="font-size:14px;font-weight:normal;">
-            coderwb.github.io/om
-        </span>
-
-    </a>
-
-</div>
-
-
-<!-- =========================
-     E-POST
-========================= -->
-
-<div class="contact-box">
-
-    <div class="contact-title">
-        📧 Kontakta oss
     </div>
 
-    <a
-        class="email-link"
-        href="mailto:boxholmtradgardab@protonmail.com"
-    >
-        ✉️ boxholmtradgardab@protonmail.com
-    </a>
+</section>
 
-</div>
-
+</main>
 
 <footer>
 
-    🌿 Boxholm Trädgårdshjälp
-    <br>
+    <p>🌱 Trädgårdshjälp i Boxholm</p>
 
-    Enkel hjälp utomhus i Boxholm
-    <br>
+    <p>
+        Kontakt:
+        <a href="mailto:boxholmtradgardab@protonmail.com">
+            boxholmtradgardab@protonmail.com
+        </a>
+    </p>
 
-    © 2026
+    <p>© 2026 Trädgårdshjälp</p>
 
 </footer>
 
@@ -1432,332 +725,212 @@ footer {
 <script>
 
 /* =========================
-   BOKNINGSDATA
+   LOADING
 ========================= */
 
-let bokningsdata = null;
+setTimeout(() => {
+
+    document.getElementById("loadingText").style.display = "none";
+
+    document.getElementById("completeText").style.display = "block";
+
+}, 3000);
+
+
+setTimeout(() => {
+
+    document.getElementById("loading").style.display = "none";
+
+}, 4000);
 
 
 /* =========================
-   MINSTA DATUM
+   DATUM
 ========================= */
 
-function sattMinstaDatum() {
+const datumInput = document.getElementById("datum");
 
-    let idag = new Date();
+const today = new Date();
 
-    let ar = idag.getFullYear();
+const year = today.getFullYear();
 
-    let manad =
-        String(idag.getMonth() + 1)
-        .padStart(2, "0");
+const month = String(today.getMonth() + 1).padStart(2, "0");
 
-    let dag =
-        String(idag.getDate())
-        .padStart(2, "0");
+const day = String(today.getDate()).padStart(2, "0");
 
-    let datum =
-        ar + "-" +
-        manad + "-" +
-        dag;
-
-    document.getElementById("datum").min = datum;
-}
-
-sattMinstaDatum();
+datumInput.min = `${year}-${month}-${day}`;
 
 
 /* =========================
-   HÄMTA ANTAL
+   PRISER
 ========================= */
 
-function antal(id) {
-
-    let element =
-        document.getElementById(id);
-
-    if (!element) {
-        return 0;
-    }
+function nummer(id) {
 
     return Math.max(
         0,
-        Number(element.value) || 0
+        Number(document.getElementById(id).value) || 0
     );
+
 }
 
-
-/* =========================
-   RÄKNA PRIS
-========================= */
 
 function rakna() {
 
-    let vattna =
-        document.getElementById("vattna").checked
-        ? 50
-        : 0;
+    let total = 0;
 
-    let ogras =
-        antal("ogras") * 30;
+    total += nummer("vattning") * 50;
 
-    let trim =
-        antal("trim") * 30;
+    total += nummer("ogras") * 30;
 
-    let hack =
-        antal("hack") * 30;
+    total += nummer("trim") * 30;
 
-    let skottning =
-        antal("skottning") * 40;
+    total += nummer("hack") * 30;
 
-    let kratta =
-        antal("kratta") * 40;
+    total += nummer("skottning") * 40;
 
-    let sackar =
-        antal("sackar") * 40;
+    total += nummer("kratta") * 30;
 
-    let mobler =
-        antal("mobler") * 40;
+    total += nummer("samla") * 30;
 
+    total += nummer("mobler") * 30;
 
-    let total =
-        vattna +
-        ogras +
-        trim +
-        hack +
-        skottning +
-        kratta +
-        sackar +
-        mobler;
+    document.getElementById("total").textContent =
+        total + " kr";
 
-
-    document.getElementById("summa").innerText =
-        total;
+    return total;
 }
 
 
-/* =========================
-   SKOTTNING
-========================= */
+/* Uppdatera pris */
+document.querySelectorAll("input[type='number']")
+.forEach(input => {
 
-function skottningTillaten(datum) {
+    input.addEventListener("input", rakna);
 
-    let d =
-        new Date(
-            datum + "T12:00:00"
-        );
-
-    let manad =
-        d.getMonth();
-
-    let dag =
-        d.getDate();
-
-
-    /*
-       24 december är inte tillåten.
-    */
-
-    if (
-        manad === 11 &&
-        dag === 24
-    ) {
-
-        return false;
-
-    }
-
-    return true;
-}
+});
 
 
 /* =========================
-   SWISH-SÄKER TEXT
+   RENA SWISH TEXT
 ========================= */
 
-function swishText(text) {
+function cleanSwishText(text) {
 
     return text
-
-        .replace(/å/gi, "A")
-        .replace(/ä/gi, "A")
-        .replace(/ö/gi, "O")
-
-        .replace(/é/gi, "E")
-        .replace(/è/gi, "E")
-
-        .replace(/á/gi, "A")
-        .replace(/à/gi, "A")
-
-        /*
-           Ta bort ALLA tecken
-           som Swish inte accepterar.
-        */
-
         .replace(/[^A-Za-z0-9 ]/g, "")
-
         .replace(/\s+/g, " ")
+        .trim();
 
-        .trim()
-
-        .toUpperCase();
 }
 
 
 /* =========================
-   HTML-SÄKERHET
+   BOKNING
 ========================= */
 
-function escapeHTML(text) {
+function betala() {
 
-    return text
+    const fornamn =
+        document.getElementById("fornamn").value.trim();
 
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
-}
+    const efternamn =
+        document.getElementById("efternamn").value.trim();
 
+    const telefon =
+        document.getElementById("telefon").value.trim();
 
-/* =========================
-   VISA BOKNING
-========================= */
+    const adress =
+        document.getElementById("adress").value.trim();
 
-function visaBokning() {
+    const datum =
+        document.getElementById("datum").value;
 
-    let fornamn =
-        document
-        .getElementById("fornamn")
-        .value
-        .trim();
+    const screenshot =
+        document.getElementById("screenshot").checked;
 
-    let efternamn =
-        document
-        .getElementById("efternamn")
-        .value
-        .trim();
-
-    let telefon =
-        document
-        .getElementById("telefonnummer")
-        .value
-        .trim();
-
-    let adress =
-        document
-        .getElementById("adress")
-        .value
-        .trim();
-
-    let datum =
-        document
-        .getElementById("datum")
-        .value;
+    const total = rakna();
 
 
-    let vattna =
-        document
-        .getElementById("vattna")
-        .checked;
-
-    let ogras =
-        antal("ogras");
-
-    let trim =
-        antal("trim");
-
-    let hack =
-        antal("hack");
-
-    let skottning =
-        antal("skottning");
-
-    let kratta =
-        antal("kratta");
-
-    let sackar =
-        antal("sackar");
-
-    let mobler =
-        antal("mobler");
-
-
-    let summa =
-        Number(
-            document
-            .getElementById("summa")
-            .innerText
-        ) || 0;
-
-
-    /* =====================
+    /* =========================
        KONTROLLER
-    ===================== */
+    ========================= */
 
     if (!fornamn) {
 
-        alert(
-            "Du måste skriva förnamn!"
-        );
+        alert("Skriv ditt förnamn.");
 
         return;
+
     }
 
 
     if (!efternamn) {
 
-        alert(
-            "Du måste skriva efternamn!"
-        );
+        alert("Skriv ditt efternamn.");
 
         return;
+
     }
 
 
     if (!telefon) {
 
-        alert(
-            "Du måste skriva telefonnummer!"
-        );
+        alert("Skriv ditt telefonnummer.");
 
         return;
+
     }
 
 
     if (!adress) {
 
-        alert(
-            "Du måste skriva adress!"
-        );
+        alert("Skriv din adress i Boxholm.");
 
         return;
+
     }
 
 
     if (!datum) {
 
-        alert(
-            "Du måste välja datum!"
-        );
+        alert("Välj ett datum.");
 
         return;
+
     }
 
 
-    if (summa === 0) {
+    if (total <= 0) {
+
+        alert("Välj minst en tjänst.");
+
+        return;
+
+    }
+
+
+    if (!screenshot) {
 
         alert(
-            "Du måste välja minst en tjänst!"
+            "Du måste bekräfta att du har tagit en skärmbild av bokningen."
         );
 
         return;
+
     }
 
+
+    /* =========================
+       SKOTTNING
+    ========================= */
+
+    const valtDatum = new Date(datum);
 
     if (
-        skottning > 0 &&
-        !skottningTillaten(datum)
+        nummer("skottning") > 0 &&
+        valtDatum.getMonth() === 11 &&
+        valtDatum.getDate() === 24
     ) {
 
         alert(
@@ -1765,312 +938,106 @@ function visaBokning() {
         );
 
         return;
+
     }
 
 
-    /* =====================
+    /* =========================
        TJÄNSTER
-    ===================== */
+    ========================= */
 
     let tjanster = [];
 
+    if (nummer("vattning") > 0)
+        tjanster.push("Vattning");
 
-    if (vattna) {
+    if (nummer("ogras") > 0)
+        tjanster.push("Ogras");
 
-        tjanster.push(
-            "VATTNING 50 KR"
-        );
+    if (nummer("trim") > 0)
+        tjanster.push("Trim");
 
-    }
+    if (nummer("hack") > 0)
+        tjanster.push("Hack");
 
+    if (nummer("skottning") > 0)
+        tjanster.push("Skottning");
 
-    if (ogras > 0) {
+    if (nummer("kratta") > 0)
+        tjanster.push("Kratta");
 
-        tjanster.push(
-            "OGRAS " +
-            ogras +
-            " HALVTIM"
-        );
+    if (nummer("samla") > 0)
+        tjanster.push("Samla lov");
 
-    }
-
-
-    if (trim > 0) {
-
-        tjanster.push(
-            "TRIM " +
-            trim +
-            " HALVTIM"
-        );
-
-    }
+    if (nummer("mobler") > 0)
+        tjanster.push("Utemobler");
 
 
-    if (hack > 0) {
-
-        tjanster.push(
-            "HACKKLIPPNING " +
-            hack +
-            " HALVTIM"
-        );
-
-    }
-
-
-    if (skottning > 0) {
-
-        tjanster.push(
-            "SKOTTNING " +
-            skottning +
-            " HALVTIM"
-        );
-
-    }
-
-
-    if (kratta > 0) {
-
-        tjanster.push(
-            "KRATTA LOV " +
-            kratta +
-            " HALVTIM"
-        );
-
-    }
-
-
-    if (sackar > 0) {
-
-        tjanster.push(
-            "SAMLA LOV " +
-            sackar +
-            " HALVTIM"
-        );
-
-    }
-
-
-    if (mobler > 0) {
-
-        tjanster.push(
-            "SKOLJA UTEMOBLER " +
-            mobler +
-            " HALVTIM"
-        );
-
-    }
-
-
-    bokningsdata = {
-
-        fornamn:
-            fornamn,
-
-        efternamn:
-            efternamn,
-
-        telefon:
-            telefon,
-
-        adress:
-            adress,
-
-        datum:
-            datum,
-
-        tjanster:
-            tjanster,
-
-        summa:
-            summa
-
-    };
-
-
-    /* =====================
+    /* =========================
        SAMMANFATTNING
-    ===================== */
+    ========================= */
 
-    let html = "";
+    const summary =
+`NAMN
+${fornamn} ${efternamn}
+
+TELEFON
+${telefon}
+
+ADRESS
+${adress}
+
+DATUM
+${datum}
+
+HJALP MED
+${tjanster.join(", ")}
+
+TOTALT
+${total} kr`;
 
 
-    html +=
-        "<strong>👤 Namn:</strong> " +
-        escapeHTML(
-            fornamn +
+    const summaryBox =
+        document.getElementById("summary");
+
+    summaryBox.textContent = summary;
+
+    summaryBox.style.display = "block";
+
+
+    /* =========================
+       SWISH
+       
+       Meddelandet hålls kort.
+       Swish-meddelanden har begränsad
+       längd, därför skickas inte hela
+       adressen och alla detaljer här.
+    ========================= */
+
+    let kortNamn =
+        cleanSwishText(fornamn + " " + efternamn);
+
+    let kortTelefon =
+        cleanSwishText(telefon);
+
+    let message =
+        cleanSwishText(
+            "BOKNING " +
+            kortNamn +
             " " +
-            efternamn
-        ) +
-        "<br>";
-
-
-    html +=
-        "<strong>📱 Telefon:</strong> " +
-        escapeHTML(
-            telefon
-        ) +
-        "<br>";
-
-
-    html +=
-        "<strong>🏡 Adress:</strong> " +
-        escapeHTML(
-            adress
-        ) +
-        "<br>";
-
-
-    html +=
-        "<strong>📅 Datum:</strong> " +
-        escapeHTML(
-            datum
-        ) +
-        "<br><br>";
-
-
-    html +=
-        "<strong>🛠️ Hjälp med:</strong><br>";
-
-
-    tjanster.forEach(
-        function(tjanst) {
-
-            html +=
-                "• " +
-                escapeHTML(
-                    tjanst
-                ) +
-                "<br>";
-
-        }
-    );
-
-
-    html +=
-        "<br>" +
-        "<strong>💰 Totalt:</strong> " +
-        summa +
-        " kr";
-
-
-    document
-        .getElementById("detaljer")
-        .innerHTML =
-        html;
-
-
-    document
-        .getElementById("screenshotTagen")
-        .checked =
-        false;
-
-
-    document
-        .getElementById("screenshotWarning")
-        .style.display =
-        "none";
-
-
-    document
-        .getElementById("sammanfattning")
-        .style.display =
-        "block";
-
-
-    document
-        .getElementById("sammanfattning")
-        .scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
-
-}
-
-
-/* =========================
-   ÖPPNA SWISH
-========================= */
-
-function oppnaSwish() {
-
-    let screenshot =
-        document
-        .getElementById("screenshotTagen")
-        .checked;
-
-
-    if (!screenshot) {
-
-        document
-            .getElementById("screenshotWarning")
-            .style.display =
-            "block";
-
-
-        alert(
-            "Ta först en skärmbild av bokningen och kryssa sedan i rutan."
+            kortTelefon
         );
 
-        return;
-    }
+
+    /* Säkerhetsgräns */
+    message = message.substring(0, 50);
 
 
-    if (!bokningsdata) {
+    /* =========================
+       SWISH DATA
+    ========================= */
 
-        alert(
-            "Bokningen saknas. Försök igen."
-        );
-
-        return;
-    }
-
-
-    /*
-       VIKTIGT:
-
-       Swish-beskrivningen innehåller
-       ENDAST bokstäver, siffror
-       och mellanslag.
-
-       Inga:
-       -
-       å
-       ä
-       ö
-       emojis
-       kommatecken
-       punkter
-       eller andra specialtecken.
-    */
-
-
-    let kortText =
-        bokningsdata.fornamn +
-        " " +
-        bokningsdata.efternamn +
-        " " +
-        bokningsdata.telefon;
-
-
-    kortText =
-        swishText(kortText);
-
-
-    /*
-       Håll beskrivningen kort.
-    */
-
-    if (kortText.length > 50) {
-
-        kortText =
-            kortText
-            .substring(0, 50)
-            .trim();
-
-    }
-
-
-    let swishData = {
+    const swishData = {
 
         version: 1,
 
@@ -2079,59 +1046,30 @@ function oppnaSwish() {
         },
 
         amount: {
-            value: bokningsdata.summa
+            value: total.toFixed(2)
         },
 
         message: {
-            value: kortText
+            value: message
         }
 
     };
 
 
-    let swishUrl =
+    const swishUrl =
         "swish://payment?data=" +
         encodeURIComponent(
-            JSON.stringify(
-                swishData
-            )
+            JSON.stringify(swishData)
         );
 
 
-    window.location.href =
-        swishUrl;
+    /* =========================
+       ÖPPNA SWISH
+    ========================= */
+
+    window.location.href = swishUrl;
 
 }
-
-
-/* =========================
-   ÄNDRA BOKNING
-========================= */
-
-function stangSammanfattning() {
-
-    document
-        .getElementById("sammanfattning")
-        .style.display =
-        "none";
-
-
-    window.scrollTo({
-
-        top: 0,
-
-        behavior: "smooth"
-
-    });
-
-}
-
-
-/* =========================
-   START
-========================= */
-
-rakna();
 
 </script>
 
