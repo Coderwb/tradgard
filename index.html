@@ -105,6 +105,7 @@ h2 { color: #4caf50; margin-top: 0; }
   width: 20px;
   height: 20px;
   accent-color: #4caf50;
+  flex-shrink: 0;
 }
 
 .price {
@@ -116,8 +117,7 @@ h2 { color: #4caf50; margin-top: 0; }
 input[type="text"],
 input[type="tel"],
 input[type="email"],
-input[type="date"],
-input[type="number"] {
+input[type="date"] {
   width: 100%;
   padding: 13px;
   margin: 8px 0 15px;
@@ -172,9 +172,7 @@ button {
   text-align: center;
 }
 
-.sale-box h2 {
-  color: #ffb74d;
-}
+.sale-box h2 { color: #ffb74d; }
 
 .sale-box p {
   color: #fff;
@@ -263,7 +261,7 @@ footer {
 
     <p class="notice">
       Välj en eller flera tjänster.
-      Paketet kan inte kombineras med andra tjänster.
+      Vinterpaketet kan inte kombineras med andra tjänster.
     </p>
 
     <div class="category summer">
@@ -291,22 +289,24 @@ footer {
     <div class="category winter">
       <h3>❄️ Vinter</h3>
 
-      <div class="service" data-service="skottning" onclick="toggleService('skottning')">
-        <span>❄️ Skotta snö</span>
-        <span class="price">40 kr</span>
-        <input type="checkbox" id="skottning">
+      <div class="service" data-service="uppfart" onclick="toggleService('uppfart')">
+        <span>❄️ Skotta uppfart</span>
+        <span class="price">20 kr</span>
+        <input type="checkbox" id="uppfart">
+      </div>
+
+      <div class="service" data-service="brevlada" onclick="toggleService('brevlada')">
+        <span>📬 Skotta brevlåda och vägen till dörren</span>
+        <span class="price">10 kr</span>
+        <input type="checkbox" id="brevlada">
+      </div>
+
+      <div class="service" data-service="vinterpaket" onclick="toggleService('vinterpaket')">
+        <span>⭐ Allt i ett vinterpaket</span>
+        <span class="price">15 kr</span>
+        <input type="checkbox" id="vinterpaket">
       </div>
     </div>
-
-    <div class="service" data-service="paket" onclick="toggleService('paket')">
-      <span>⭐ Allt i ett paket</span>
-      <span class="price">100 kr</span>
-      <input type="checkbox" id="paket">
-    </div>
-
-    <p class="notice">
-      Paketet kostar 100 kr och kan inte kombineras med andra tjänster.
-    </p>
 
     <div class="total">
       Totalt: <span id="total">0</span> kr
@@ -343,9 +343,8 @@ footer {
     <h2>📩 Skicka förfrågan</h2>
 
     <p class="notice">
-      Kontrollera dina uppgifter och dina val.
       När du trycker på knappen öppnas SMS med din förfrågan färdigskriven.
-      Tryck sedan på Skicka i SMS-appen.
+      Kontrollera meddelandet och tryck sedan på Skicka.
     </p>
 
     <button class="sms-button" onclick="sendRequest()">
@@ -375,16 +374,18 @@ const prices = {
   vattning: 50,
   ogräs: 30,
   trimma: 30,
-  skottning: 40,
-  paket: 100
+  uppfart: 20,
+  brevlada: 10,
+  vinterpaket: 15
 };
 
 const serviceNames = {
   vattning: "Vattning",
   ogräs: "Rensa ogräs",
   trimma: "Trimma trädgården",
-  skottning: "Skotta snö",
-  paket: "Allt i ett paket"
+  uppfart: "Skotta uppfart",
+  brevlada: "Skotta brevlåda och vägen till dörren",
+  vinterpaket: "Allt i ett vinterpaket"
 };
 
 function getServiceTotal() {
@@ -395,15 +396,15 @@ function getServiceTotal() {
 }
 
 function toggleService(service) {
-  if (service === "paket") {
-    if (selected.has("paket")) {
-      selected.delete("paket");
+  if (service === "vinterpaket") {
+    if (selected.has(service)) {
+      selected.delete(service);
     } else {
       selected.clear();
-      selected.add("paket");
+      selected.add(service);
     }
   } else {
-    selected.delete("paket");
+    selected.delete("vinterpaket");
 
     if (selected.has(service)) {
       selected.delete(service);
@@ -446,6 +447,11 @@ function sendRequest() {
     return;
   }
 
+  if (new Date(date + "T00:00:00") < new Date(new Date().toDateString())) {
+    alert("Välj ett datum som inte har passerat!");
+    return;
+  }
+
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     alert("Skriv en giltig e-postadress!");
     return;
@@ -455,6 +461,9 @@ function sendRequest() {
     .map(service => serviceNames[service])
     .join(", ");
 
+  const formattedDate = new Date(date + "T00:00:00")
+    .toLocaleDateString("sv-SE");
+
   const message =
 `Hej! Jag vill gärna boka trädgårdshjälp.
 
@@ -462,7 +471,7 @@ Namn: ${firstname} ${lastname}
 Telefon: ${phone}
 Adress: ${address}
 E-post: ${email}
-Önskat datum: ${date}
+Önskat datum: ${formattedDate}
 
 Valda tjänster: ${chosenServices}
 Totalt pris: ${getServiceTotal()} kr
