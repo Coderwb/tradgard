@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <title>Boxholms Trädgård – Verifiering</title>
+</head>
+<body>
+  <h2>Välkommen till Boxholms Trädgård</h2>
+  
+  <div id="sign-in"></div>
+  <div id="user-info"></div>
+
+  <!-- Klistra in din pk_test_...-nyckel här nedanför -->
+  <script
+    async
+    crossorigin="anonymous"
+    data-clerk-publishable-key="pk_test_YWRlcXVhdGUtd2VldmlsLTE4NzIuY2xlcmsuYWNjb3VudHMuZGV2JA"
+    src="https://jsdelivr.net"
+    type="text/javascript"
+  ></script>
+
+  <script>
+    window.addEventListener("load", async function () {
+      await Clerk.load();
+
+      if (Clerk.user) {
+        document.getElementById("user-info").innerHTML = `
+          <p>Verifierad som: <strong>${Clerk.user.primaryEmailAddress.emailAddress}</strong></p>
+          <button onclick="Clerk.signOut().then(() => location.reload())">Logga ut</button>
+        `;
+      } else {
+        Clerk.mountSignIn(document.getElementById("sign-in"));
+      }
+    });
+  </script>
+</body>
+</html>
