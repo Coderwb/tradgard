@@ -1,522 +1,283 @@
 <!DOCTYPE html>
 <html lang="sv">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Trädgårdshjälp i Boxholm</title>
-
-<style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  color: white;
-  background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
-  min-height: 100vh;
-  overflow-x: hidden;
-}
-
-.container {
-  width: 92%;
-  max-width: 700px;
-  margin: 35px auto;
-  padding: 25px;
-  background: #111;
-  border-radius: 18px;
-  box-shadow: 0 0 25px #4caf50;
-  position: relative;
-  z-index: 2;
-}
-
-h1 {
-  color: #4caf50;
-  text-align: center;
-  font-size: 30px;
-}
-
-.subtitle {
-  text-align: center;
-  color: #ccc;
-}
-
-.badge {
-  display: block;
-  width: fit-content;
-  margin: 15px auto;
-  padding: 8px 18px;
-  background: #ff9800;
-  border-radius: 25px;
-  font-weight: bold;
-}
-
-.section {
-  background: #202020;
-  border-radius: 12px;
-  padding: 18px;
-  margin-top: 20px;
-}
-
-h2 { color: #4caf50; margin-top: 0; }
-
-.category {
-  padding: 14px;
-  border-radius: 12px;
-  margin: 18px 0;
-}
-
-.summer {
-  background: #263b25;
-  border: 1px solid #65b957;
-}
-
-.winter {
-  background: #203747;
-  border: 1px solid #58bce8;
-}
-
-.category h3 {
-  margin-top: 0;
-  font-size: 22px;
-}
-
-.service {
-  background: #303030;
-  border: 2px solid #444;
-  border-radius: 10px;
-  padding: 14px;
-  margin: 10px 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  cursor: pointer;
-  transition: .2s;
-}
-
-.service:hover { border-color: #4caf50; }
-
-.service.selected {
-  border-color: #4caf50;
-  background: #18351d;
-}
-
-.service input {
-  width: 20px;
-  height: 20px;
-  accent-color: #4caf50;
-  flex-shrink: 0;
-}
-
-.price {
-  color: #8bea8e;
-  font-weight: bold;
-  white-space: nowrap;
-}
-
-input[type="text"],
-input[type="tel"],
-input[type="email"],
-input[type="date"] {
-  width: 100%;
-  padding: 13px;
-  margin: 8px 0 15px;
-  border: 1px solid #555;
-  border-radius: 8px;
-  background: #303030;
-  color: white;
-  font-size: 16px;
-}
-
-label {
-  display: block;
-  color: #ddd;
-}
-
-button {
-  width: 100%;
-  padding: 16px;
-  margin-top: 12px;
-  border: none;
-  border-radius: 10px;
-  font-size: 17px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.sms-button {
-  background: #35c9a5;
-  color: #062b24;
-}
-
-.total {
-  text-align: center;
-  font-size: 25px;
-  color: #8bea8e;
-  font-weight: bold;
-  margin: 20px 0;
-}
-
-.notice {
-  color: #bbb;
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.sale-box {
-  background: #4a2515;
-  border: 2px solid #ff9800;
-  border-radius: 12px;
-  padding: 17px;
-  margin-top: 20px;
-  text-align: center;
-}
-
-.sale-box h2 { color: #ffb74d; }
-
-.sale-box p {
-  color: #fff;
-  line-height: 1.5;
-}
-
-.payment-box {
-  background: #203747;
-  border: 1px solid #58bce8;
-  border-radius: 12px;
-  padding: 16px;
-  margin-top: 15px;
-  text-align: center;
-}
-
-footer {
-  text-align: center;
-  color: #aaa;
-  font-size: 13px;
-  margin-top: 25px;
-  line-height: 1.8;
-}
-
-.leaf {
-  position: fixed;
-  top: -30px;
-  color: #4caf50;
-  font-size: 22px;
-  animation: fall linear infinite;
-  z-index: 1;
-  pointer-events: none;
-}
-
-@keyframes fall {
-  0% { transform: translateY(-30px) rotate(0deg); opacity: 0; }
-  10% { opacity: .8; }
-  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
-}
-
-#loading {
-  position: fixed;
-  inset: 0;
-  background: #101b16;
-  z-index: 10;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: #4caf50;
-  font-size: 28px;
-  font-weight: bold;
-  transition: opacity .5s;
-}
-
-#loading small {
-  font-size: 14px;
-  color: #aaa;
-  margin-top: 12px;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trädgårdshjälp i Boxholm</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #152b21 0%, #0b1611 100%);
+      color: #f1f5f9;
+      min-height: 100vh;
+      line-height: 1.6;
+      padding: 20px 15px 60px;
+      overflow-x: hidden;
+    }
+    .container { max-width: 680px; margin: 0 auto; position: relative; z-index: 2; }
+    header { text-align: center; padding: 20px 10px 25px; }
+    .pill {
+      display: inline-block; background: rgba(74, 222, 128, 0.15); color: #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.3); padding: 6px 16px;
+      border-radius: 999px; font-size: 0.85rem; font-weight: 600; margin-bottom: 10px;
+    }
+    h1 { font-size: 2rem; color: #fff; margin-bottom: 6px; }
+    .subtitle { color: #94a3b8; font-size: 1rem; }
+    .sale-banner {
+      background: linear-gradient(135deg, #3b1d0e, #291409); border: 1px solid #f59e0b;
+      border-radius: 14px; padding: 16px 18px; margin-bottom: 22px; text-align: center;
+    }
+    .sale-banner h2 { color: #fbbf24; font-size: 1.1rem; margin-bottom: 4px; }
+    .sale-banner p { color: #fde68a; font-size: 0.9rem; }
+    .card {
+      background: #13221b; border: 1px solid #263d32; border-radius: 16px;
+      padding: 20px; margin-bottom: 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+    .card h2 { font-size: 1.25rem; color: #4ade80; margin-bottom: 6px; }
+    .helper-text { color: #94a3b8; font-size: 0.9rem; margin-bottom: 16px; }
+    .season-title {
+      font-size: 1.05rem; font-weight: 700; margin: 16px 0 10px;
+      padding-bottom: 6px; border-bottom: 1px solid #263d32;
+    }
+    .summer { color: #86efac; }
+    .winter { color: #38bdf8; }
+    .service-grid { display: flex; flex-direction: column; gap: 10px; }
+    .service-card {
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(255,255,255,0.03); border: 2px solid #263d32;
+      border-radius: 12px; padding: 14px; cursor: pointer; transition: 0.2s; user-select: none;
+    }
+    .service-card:hover { background: #1a2e25; border-color: #3d6351; }
+    .service-card.active { background: rgba(74, 222, 128, 0.12); border-color: #4ade80; }
+    .winter-card.active { background: rgba(56, 189, 248, 0.12); border-color: #38bdf8; }
+    .service-right { display: flex; align-items: center; gap: 12px; }
+    .price-tag {
+      font-weight: 700; color: #4ade80; background: rgba(74, 222, 128, 0.1);
+      padding: 4px 10px; border-radius: 8px; white-space: nowrap;
+    }
+    .winter-card .price-tag { color: #38bdf8; background: rgba(56, 189, 248, 0.1); }
+    input[type="checkbox"] { width: 20px; height: 20px; accent-color: #4ade80; cursor: pointer; }
+    .total-bar {
+      margin-top: 18px; padding: 15px 18px; background: #0d1a14;
+      border: 1px solid #4ade80; border-radius: 12px; display: flex;
+      justify-content: space-between; align-items: center; font-size: 1.15rem; font-weight: 700;
+    }
+    .total-bar span:last-child { color: #4ade80; font-size: 1.4rem; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 520px) { .form-grid { grid-template-columns: 1fr; } }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.9rem; color: #cbd5e1; margin-bottom: 6px; }
+    .field input {
+      width: 100%; padding: 12px; background: #0d1a14; border: 1px solid #263d32;
+      border-radius: 10px; color: #fff; font-size: 1rem;
+    }
+    .verify-box { background: #0d1a14; border: 1px solid #4ade80; border-radius: 12px; padding: 14px; }
+    .verified-row { display: none; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .btn-small {
+      background: transparent; border: 1px solid #94a3b8; color: #94a3b8;
+      padding: 6px 12px; border-radius: 8px; font-size: 0.85rem; cursor: pointer;
+    }
+    .btn-submit {
+      width: 100%; padding: 16px; background: linear-gradient(135deg, #4ade80, #16a34a);
+      color: #052e16; border: none; border-radius: 12px; font-size: 1.05rem;
+      font-weight: 800; cursor: pointer; margin-top: 8px;
+    }
+    .btn-submit:disabled { background: #273830; color: #64748b; cursor: not-allowed; }
+    .payment-info {
+      margin-top: 16px; padding: 14px; background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 12px; text-align: center;
+    }
+    .payment-info h3 { color: #38bdf8; font-size: 1.05rem; margin-bottom: 4px; }
+    footer { text-align: center; color: #94a3b8; font-size: 0.9rem; margin-top: 25px; line-height: 1.8; }
+    footer a { color: #4ade80; text-decoration: none; }
+    .leaf {
+      position: fixed; top: -30px; font-size: 20px; opacity: 0.5;
+      pointer-events: none; z-index: 1; animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-30px) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.6; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
 </head>
-
 <body>
-
-<div id="loading">
-  <div id="loadingText">LOADING...</div>
-  <small>Trädgårdshjälp i Boxholm</small>
-</div>
-
-<div class="container">
-
-  <h1>🌿 Trädgårdshjälp i Boxholm</h1>
-  <p class="subtitle">Vi hjälper dig med trädgården!</p>
-  <span class="badge">Enklare trädgårdshjälp</span>
-
-  <div class="sale-box">
-    <h2>🔥 REA PÅ UTVALDA TJÄNSTER!</h2>
-    <p>
-      Håll utkik efter våra erbjudanden och reor.
-      Kontakta oss för att fråga om aktuella erbjudanden!
-    </p>
-  </div>
-
-  <div class="section">
-    <h2>🌱 Våra tjänster</h2>
-
-    <p class="notice">
-      Välj en eller flera tjänster.
-      Vinterpaketet kan inte kombineras med andra tjänster.
-    </p>
-
-    <div class="category summer">
-      <h3>☀️ Sommar</h3>
-
-      <div class="service" data-service="vattning" onclick="toggleService('vattning')">
-        <span>💧 Vattning</span>
-        <span class="price">50 kr</span>
-        <input type="checkbox" id="vattning">
+  <div class="container">
+    <header>
+      <span class="pill">Enklare trädgårdshjälp</span>
+      <h1>🌿 Trädgårdshjälp i Boxholm</h1>
+      <p class="subtitle">Vi hjälper dig med trädgården – snabbt, smidigt och lokalt!</p>
+    </header>
+    <div class="sale-banner">
+      <h2>🔥 REA PÅ UTVALDA TJÄNSTER!</h2>
+      <p>Håll utkik efter våra erbjudanden och reor. Kontakta oss för att fråga om aktuella erbjudanden!</p>
+    </div>
+    <div class="card">
+      <h2>🌱 Våra tjänster</h2>
+      <p class="helper-text">Välj en eller flera tjänster. Vinterpaketet kan inte kombineras med andra tjänster.</p>
+      <div class="season-title summer">☀️ Sommar</div>
+      <div class="service-grid">
+        <div class="service-card" data-id="vattning" onclick="toggleService('vattning')">
+          <span>💧 Vattning</span>
+          <div class="service-right"><span class="price-tag">50 kr</span><input type="checkbox" id="cb-vattning" onclick="event.stopPropagation(); toggleService('vattning')"></div>
+        </div>
+        <div class="service-card" data-id="ogras" onclick="toggleService('ogras')">
+          <span>🌱 Rensa ogräs</span>
+          <div class="service-right"><span class="price-tag">30 kr</span><input type="checkbox" id="cb-ogras" onclick="event.stopPropagation(); toggleService('ogras')"></div>
+        </div>
+        <div class="service-card" data-id="trimma" onclick="toggleService('trimma')">
+          <span>✂️ Trimma trädgården</span>
+          <div class="service-right"><span class="price-tag">30 kr</span><input type="checkbox" id="cb-trimma" onclick="event.stopPropagation(); toggleService('trimma')"></div>
+        </div>
       </div>
 
-      <div class="service" data-service="ogräs" onclick="toggleService('ogräs')">
-        <span>🌱 Rensa ogräs</span>
-        <span class="price">30 kr</span>
-        <input type="checkbox" id="ogräs">
+      <div class="season-title winter">❄️ Vinter</div>
+      <div class="service-grid">
+        <div class="service-card winter-card" data-id="uppfart" onclick="toggleService('uppfart')">
+          <span>❄️ Skotta uppfart</span>
+          <div class="service-right"><span class="price-tag">20 kr</span><input type="checkbox" id="cb-uppfart" onclick="event.stopPropagation(); toggleService('uppfart')"></div>
+        </div>
+        <div class="service-card winter-card" data-id="brevlada" onclick="toggleService('brevlada')">
+          <span>📬 Skotta brevlåda och vägen till dörren</span>
+          <div class="service-right"><span class="price-tag">10 kr</span><input type="checkbox" id="cb-brevlada" onclick="event.stopPropagation(); toggleService('brevlada')"></div>
+        </div>
+        <div class="service-card winter-card" data-id="vinterpaket" onclick="toggleService('vinterpaket')">
+          <span>⭐ Allt i ett vinterpaket</span>
+          <div class="service-right"><span class="price-tag">15 kr</span><input type="checkbox" id="cb-vinterpaket" onclick="event.stopPropagation(); toggleService('vinterpaket')"></div>
+        </div>
       </div>
 
-      <div class="service" data-service="trimma" onclick="toggleService('trimma')">
-        <span>✂️ Trimma trädgården</span>
-        <span class="price">30 kr</span>
-        <input type="checkbox" id="trimma">
+      <div class="total-bar"><span>Totalt:</span><span><span id="total-price">0</span> kr</span></div>
+    </div>
+
+    <div class="card">
+      <h2>📅 När vill du ha hjälp?</h2>
+      <div class="field"><label for="date">Önskat datum</label><input type="date" id="date"></div>
+    </div>
+
+    <div class="card">
+      <h2>👤 Dina uppgifter</h2>
+      <div class="form-grid">
+        <div class="field"><label for="firstname">Förnamn</label><input type="text" id="firstname" placeholder="Förnamn"></div>
+        <div class="field"><label for="lastname">Efternamn</label><input type="text" id="lastname" placeholder="Efternamn"></div>
+      </div>
+      <div class="field"><label for="phone">Telefonnummer</label><input type="tel" id="phone" placeholder="Ditt telefonnummer"></div>
+      <div class="field"><label for="address">Adress i Boxholm</label><input type="text" id="address" placeholder="Din adress"></div>
+      <div class="field">
+        <label>E-postadress (verifieras med kod från Boxholms Trädgård)</label>
+        <input type="hidden" id="verified-email-input">
+        <div class="verify-box">
+          <div id="clerk-mount"></div>
+          <div id="clerk-done" class="verified-row">
+            <span style="color:#4ade80;">✅ Verifierad: <strong id="user-mail-display"></strong></span>
+            <button type="button" class="btn-small" onclick="Clerk.signOut().then(() => location.reload())">Byt e-post</button>
+          </div>
+        </div>
       </div>
     </div>
 
-    <div class="category winter">
-      <h3>❄️ Vinter</h3>
-
-      <div class="service" data-service="uppfart" onclick="toggleService('uppfart')">
-        <span>❄️ Skotta uppfart</span>
-        <span class="price">20 kr</span>
-        <input type="checkbox" id="uppfart">
-      </div>
-
-      <div class="service" data-service="brevlada" onclick="toggleService('brevlada')">
-        <span>📬 Skotta brevlåda och vägen till dörren</span>
-        <span class="price">10 kr</span>
-        <input type="checkbox" id="brevlada">
-      </div>
-
-      <div class="service" data-service="vinterpaket" onclick="toggleService('vinterpaket')">
-        <span>⭐ Allt i ett vinterpaket</span>
-        <span class="price">15 kr</span>
-        <input type="checkbox" id="vinterpaket">
+    <div class="card">
+      <h2>📩 Skicka förfrågan</h2>
+      <p class="helper-text">När du trycker på knappen öppnas SMS med din förfrågan färdigskriven. Kontrollera meddelandet och tryck sedan på Skicka.</p>
+      <button type="button" id="submit-sms" class="btn-submit" onclick="createOrderSms()" disabled>🔒 VERIFIERA E-POST FÖRST FÖR ATT SKICKA SMS</button>
+      <div class="payment-info">
+        <h3>💳 Betalning på plats</h3>
+        <p>Du betalar när arbetet är klart.<br><strong>Kort eller Swish accepteras.</strong></p>
       </div>
     </div>
 
-    <div class="total">
-      Totalt: <span id="total">0</span> kr
-    </div>
+    <footer>
+      <p><strong>🌿 Trädgårdshjälp i Boxholm</strong></p>
+      <p>Kontakt: <a href="mailto:aron.btgh@outlook.com">aron.btgh@outlook.com</a></p>
+      <p>SMS: <a href="sms:0723782629">0723782629</a></p>
+    </footer>
   </div>
 
-  <div class="section">
-    <h2>📅 När vill du ha hjälp?</h2>
+  <script async crossorigin="anonymous" data-clerk-publishable-key="pk_test_YWRlcXVhdGUtd2VldmlsLTE4NzIuY2xlcmsuYWNjb3VudHMuZGV2JA" src="https://jsdelivr.net" type="text/javascript"></script>
+  <script>
+    const catalog = {
+      vattning: { label: "Vattning", cost: 50 },
+      ogras: { label: "Rensa ogräs", cost: 30 },
+      trimma: { label: "Trimma trädgården", cost: 30 },
+      uppfart: { label: "Skotta uppfart", cost: 20 },
+      brevlada: { label: "Skotta brevlåda och vägen till dörren", cost: 10 },
+      vinterpaket: { label: "Allt i ett vinterpaket", cost: 15 }
+    };
+    const chosen = new Set();
 
-    <label for="date">Önskat datum</label>
-    <input id="date" type="date">
-  </div>
-
-  <div class="section">
-    <h2>👤 Dina uppgifter</h2>
-
-    <label for="firstname">Förnamn</label>
-    <input id="firstname" type="text" placeholder="Förnamn">
-
-    <label for="lastname">Efternamn</label>
-    <input id="lastname" type="text" placeholder="Efternamn">
-
-    <label for="phone">Telefonnummer</label>
-    <input id="phone" type="tel" placeholder="Ditt telefonnummer">
-
-    <label for="address">Adress i Boxholm</label>
-    <input id="address" type="text" placeholder="Din adress">
-
-    <label for="email">E-postadress</label>
-    <input id="email" type="email" placeholder="Din e-postadress">
-  </div>
-
-  <div class="section">
-    <h2>📩 Skicka förfrågan</h2>
-
-    <p class="notice">
-      När du trycker på knappen öppnas SMS med din förfrågan färdigskriven.
-      Kontrollera meddelandet och tryck sedan på Skicka.
-    </p>
-
-    <button class="sms-button" onclick="sendRequest()">
-      📩 SKICKA FÖRFRÅGAN VIA SMS
-    </button>
-
-    <div class="payment-box">
-      <h3>💳 Betalning på plats</h3>
-      <p>Du betalar när arbetet är klart.</p>
-      <p><strong>Kort eller Swish accepteras.</strong></p>
-    </div>
-  </div>
-
-  <footer>
-    <p>🌿 Trädgårdshjälp i Boxholm</p>
-    <p>Kontakt: aron.btgh@outlook.com</p>
-    <p>SMS: 0723782629</p>
-    <p>NO CODE</p>
-  </footer>
-
-</div>
-
-<script>
-const selected = new Set();
-
-const prices = {
-  vattning: 50,
-  ogräs: 30,
-  trimma: 30,
-  uppfart: 20,
-  brevlada: 10,
-  vinterpaket: 15
-};
-
-const serviceNames = {
-  vattning: "Vattning",
-  ogräs: "Rensa ogräs",
-  trimma: "Trimma trädgården",
-  uppfart: "Skotta uppfart",
-  brevlada: "Skotta brevlåda och vägen till dörren",
-  vinterpaket: "Allt i ett vinterpaket"
-};
-
-function getServiceTotal() {
-  return Array.from(selected).reduce(
-    (sum, service) => sum + prices[service],
-    0
-  );
-}
-
-function toggleService(service) {
-  if (service === "vinterpaket") {
-    if (selected.has(service)) {
-      selected.delete(service);
-    } else {
-      selected.clear();
-      selected.add(service);
+    function toggleService(id) {
+      if (id === "vinterpaket") {
+        chosen.has(id) ? chosen.delete(id) : (chosen.clear(), chosen.add(id));
+      } else {
+        chosen.delete("vinterpaket");
+        chosen.has(id) ? chosen.delete(id) : chosen.add(id);
+      }
+      renderState();
     }
-  } else {
-    selected.delete("vinterpaket");
 
-    if (selected.has(service)) {
-      selected.delete(service);
-    } else {
-      selected.add(service);
+    function renderState() {
+      let sum = 0;
+      Object.keys(catalog).forEach(key => {
+        const active = chosen.has(key);
+        document.getElementById("cb-" + key).checked = active;
+        document.querySelector('.service-card[data-id="' + key + '"]').classList.toggle("active", active);
+        if (active) sum += catalog[key].cost;
+      });
+      document.getElementById("total-price").textContent = sum;
     }
-  }
 
-  updateDisplay();
-}
+    function createOrderSms() {
+      const fName = document.getElementById("firstname").value.trim();
+      const lName = document.getElementById("lastname").value.trim();
+      const tel = document.getElementById("phone").value.trim();
+      const addr = document.getElementById("address").value.trim();
+      const mail = document.getElementById("verified-email-input").value.trim();
+      const dateVal = document.getElementById("date").value;
 
-function updateDisplay() {
-  document.querySelectorAll(".service").forEach(element => {
-    const service = element.dataset.service;
-    const checkbox = document.getElementById(service);
-    const isSelected = selected.has(service);
+      if (chosen.size === 0) return alert("Välj minst en tjänst!");
+      if (!fName || !lName || !tel || !addr || !dateVal) return alert("Fyll i alla uppgifter och välj ett datum!");
+      if (!mail) return alert("Verifiera din e-postadress med koden först!");
 
-    checkbox.checked = isSelected;
-    element.classList.toggle("selected", isSelected);
-  });
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      if (new Date(dateVal + "T00:00:00") < today) return alert("Välj ett datum som inte har passerat!");
 
-  document.getElementById("total").textContent = getServiceTotal();
-}
+      const itemsText = Array.from(chosen).map(k => catalog[k].label + " (" + catalog[k].cost + " kr)").join(", ");
+      const totalKr = document.getElementById("total-price").textContent;
+      const dateFormatted = new Date(dateVal + "T00:00:00").toLocaleDateString("sv-SE");
 
-function sendRequest() {
-  const firstname = document.getElementById("firstname").value.trim();
-  const lastname = document.getElementById("lastname").value.trim();
-  const phone = document.getElementById("phone").value.trim();
-  const address = document.getElementById("address").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const date = document.getElementById("date").value;
+      const bodyText = "Hej! Jag vill gärna boka trädgårdshjälp.\n\nNamn: " + fName + " " + lName + "\nTelefon: " + tel + "\nAdress: " + addr + "\nVerifierad e-post: " + mail + "\nÖnskat datum: " + dateFormatted + "\n\nValda tjänster: " + itemsText + "\nTotalt pris: " + totalKr + " kr\n\nJag vet att betalning sker på plats med kort eller Swish.\n\nTack!";
+      window.location.href = "sms:0723782629?body=" + encodeURIComponent(bodyText);
+    }
 
-  if (selected.size === 0) {
-    alert("Välj minst en tjänst!");
-    return;
-  }
+    window.addEventListener("load", async () => {
+      for (let i = 0; i < 14; i++) {
+        const leaf = document.createElement("div");
+        leaf.className = "leaf";
+        leaf.textContent = "🍃";
+        leaf.style.left = Math.random() * 100 + "vw";
+        leaf.style.animationDuration = (6 + Math.random() * 7) + "s";
+        leaf.style.animationDelay = (Math.random() * 6) + "s";
+        document.body.appendChild(leaf);
+      }
 
-  if (!firstname || !lastname || !phone || !address || !email || !date) {
-    alert("Fyll i alla uppgifter och välj ett datum!");
-    return;
-  }
-
-  if (new Date(date + "T00:00:00") < new Date(new Date().toDateString())) {
-    alert("Välj ett datum som inte har passerat!");
-    return;
-  }
-
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    alert("Skriv en giltig e-postadress!");
-    return;
-  }
-
-  const chosenServices = Array.from(selected)
-    .map(service => serviceNames[service])
-    .join(", ");
-
-  const formattedDate = new Date(date + "T00:00:00")
-    .toLocaleDateString("sv-SE");
-
-  const message =
-`Hej! Jag vill gärna boka trädgårdshjälp.
-
-Namn: ${firstname} ${lastname}
-Telefon: ${phone}
-Adress: ${address}
-E-post: ${email}
-Önskat datum: ${formattedDate}
-
-Valda tjänster: ${chosenServices}
-Totalt pris: ${getServiceTotal()} kr
-
-Jag vet att betalning sker på plats med kort eller Swish.
-
-Tack!`;
-
-  const smsLink =
-    "sms:0723782629?body=" + encodeURIComponent(message);
-
-  window.location.href = smsLink;
-}
-
-window.addEventListener("load", () => {
-  const loading = document.getElementById("loading");
-  const loadingText = document.getElementById("loadingText");
-
-  setTimeout(() => {
-    loadingText.textContent = "COMPLETE ✓";
-
-    setTimeout(() => {
-      loading.style.opacity = "0";
-
-      setTimeout(() => {
-        loading.style.display = "none";
-      }, 500);
-
-    }, 1000);
-
-  }, 3000);
-});
-
-for (let i = 0; i < 18; i++) {
-  const leaf = document.createElement("div");
-  leaf.className = "leaf";
-  leaf.textContent = "🍃";
-  leaf.style.left = Math.random() * 100 + "vw";
-  leaf.style.animationDuration = (5 + Math.random() * 8) + "s";
-  leaf.style.animationDelay = (Math.random() * 8) + "s";
-  document.body.appendChild(leaf);
-}
-
-updateDisplay();
-</script>
-
+      if (window.Clerk) {
+        await Clerk.load();
+        const btn = document.getElementById("submit-sms");
+        if (Clerk.user) {
+          const email = Clerk.user.primaryEmailAddress.emailAddress;
+          document.getElementById("verified-email-input").value = email;
+          document.getElementById("clerk-mount").style.display = "none";
+          document.getElementById("clerk-done").style.display = "flex";
+          document.getElementById("user-mail-display").textContent = email;
+          btn.disabled = false;
+          btn.textContent = "📩 SKICKA FÖRFRÅGAN VIA SMS";
+        } else {
+          Clerk.mountSignIn(document.getElementById("clerk-mount"));
+        }
+      }
+    });
+  </script>
 </body>
 </html>
